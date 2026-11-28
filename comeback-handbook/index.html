@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>嘴替 · 当场把话说漂亮</title>
+<style>
+:root{
+  --paper:#fdf7f0; --paper2:#fffdf9; --ink:#33291f; --ink2:#6b5d4f; --ink3:#a2937f;
+  --line:#f0e0cd; --line2:#f8efe3; --accent:#c96a43; --accent2:#e8a87c;
+  --gold:#dfa457; --green:#7d9a77; --dark:#4a3a2c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+
+/* ---------- header ---------- */
+header{padding:52px 0 26px;text-align:center}
+.kicker{font-size:12px;letter-spacing:.32em;color:var(--accent);margin-bottom:14px;text-indent:.32em}
+h1{
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  font-size:44px;font-weight:700;margin:0;letter-spacing:.14em;text-indent:.14em;line-height:1.25;
+}
+.sub{color:var(--ink2);font-size:13.5px;margin:14px 0 0;letter-spacing:.05em}
+.rule{width:56px;height:2px;background:var(--accent);opacity:.5;margin:22px auto 0}
+
+/* ---------- toolbar ---------- */
+.toolbar{display:flex;gap:10px;margin-bottom:16px}
+#search{
+  flex:1;min-width:0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;
+  background:var(--paper2);font-size:14px;font-family:inherit;color:var(--ink);outline:none;transition:.18s;
+}
+#search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(155,47,47,.07)}
+#search::placeholder{color:var(--ink3)}
+button.primary{
+  padding:12px 20px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;
+  font-size:14px;cursor:pointer;font-family:inherit;white-space:nowrap;transition:.18s;font-weight:500;
+}
+button.primary:hover{opacity:.88}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:14px;margin-bottom:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:7px 15px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--ink2);
+  font-size:13.5px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:.18s;
+}
+.tab:hover{border-color:var(--ink3);color:var(--ink)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* ---------- cards ---------- */
+.card{
+  background:var(--paper2);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;
+  overflow:hidden;transition:border-color .18s,box-shadow .18s;
+}
+.card:hover{border-color:#d9cdb8}
+.card.open{box-shadow:0 2px 16px rgba(60,45,30,.06);border-color:#d9cdb8}
+.card-hd{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;cursor:pointer;user-select:none}
+.card-hd .txt{flex:1;min-width:0}
+.card-hd h3{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;font-weight:600;margin:0 0 5px;
+  letter-spacing:.02em;line-height:1.45;
+}
+.trigger{color:var(--ink3);font-size:13px;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{color:var(--ink3);font-size:12px;transition:transform .2s;padding-top:4px;flex:none}
+.card.open .chev{transform:rotate(90deg)}
+.star{
+  border:none;background:none;cursor:pointer;font-size:16px;color:var(--line);padding:0 2px;
+  line-height:1;flex:none;margin-top:2px;transition:.18s;
+}
+.star:hover{color:var(--gold)}
+.star.on{color:var(--gold)}
+
+.card-bd{display:none;padding:0 18px 18px;border-top:1px dashed var(--line2);}
+.card.open .card-bd{display:block;padding-top:16px}
+.block{margin-bottom:14px}
+.block .lbl{
+  font-size:11px;letter-spacing:.14em;color:var(--ink3);margin-bottom:6px;display:block;
+}
+.block p{margin:0;font-size:14px;color:var(--ink2);line-height:1.75}
+
+.lv{
+  display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:9px;
+  background:#f8f3e9;margin-bottom:8px;position:relative;
+}
+.lv-tag{
+  flex:none;font-size:11px;padding:2px 8px;border-radius:4px;margin-top:2px;letter-spacing:.06em;
+  font-weight:600;white-space:nowrap;
+}
+.lv-1 .lv-tag{background:rgba(61,107,87,.12);color:var(--green)}
+.lv-2 .lv-tag{background:rgba(201,162,39,.18);color:#8a6d09}
+.lv-3 .lv-tag{background:rgba(155,47,47,.11);color:var(--accent)}
+.lv p{margin:0;flex:1;font-size:14.5px;color:var(--ink);line-height:1.7}
+.lv .cp{
+  flex:none;border:none;background:transparent;color:var(--ink3);font-size:12px;cursor:pointer;
+  padding:2px 4px;font-family:inherit;opacity:0;transition:.18s;
+}
+.lv:hover .cp{opacity:1}
+.lv .cp:hover{color:var(--accent)}
+
+.avoid{background:rgba(155,47,47,.045);border-left:2px solid rgba(155,47,47,.35);padding:10px 12px;border-radius:0 8px 8px 0}
+.avoid .lbl{color:var(--accent);opacity:.75}
+.avoid p{color:#7a3d3d}
+.extra{background:#f3f6f4;border-left:2px solid rgba(61,107,87,.35);padding:10px 12px;border-radius:0 8px 8px 0}
+.extra .lbl{color:var(--green);opacity:.8}
+
+.empty{text-align:center;color:var(--ink3);padding:60px 20px;font-size:14px}
+
+/* ---------- techs ---------- */
+.techs{margin-top:52px;padding-top:38px;border-top:1px solid var(--line)}
+.techs h2{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;margin:0 0 6px;letter-spacing:.1em;
+}
+.techs .note{color:var(--ink3);font-size:13px;margin:0 0 22px}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tech{background:var(--paper2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tech .no{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:12px;color:var(--accent);letter-spacing:.14em;
+  margin-bottom:8px;
+}
+.tech h4{font-family:"Noto Serif SC","Songti SC",serif;font-size:16px;margin:0 0 8px;letter-spacing:.04em}
+.tech .pr{font-size:13px;color:var(--ink2);margin:0 0 10px;line-height:1.7}
+.tech .eg{
+  font-size:13.5px;color:var(--ink);margin:0;padding:9px 11px;background:#f8f3e9;border-radius:8px;
+  line-height:1.65;
+}
+
+footer{margin-top:56px;text-align:center;font-size:12px;color:var(--ink3);line-height:2}
+
+/* ---------- ai panel (inline) ---------- */
+.ai-panel{
+  border:1px solid var(--line);border-radius:14px;background:var(--paper2);
+  padding:18px 20px;margin-bottom:18px;overflow:hidden;transition:border-color .18s;
+}
+.ai-panel.collapsed{display:none}
+.ai-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ai-tag{
+  font-size:11px;letter-spacing:.22em;padding:3px 10px;border-radius:4px;
+  background:rgba(61,107,87,.1);color:var(--green);border:1px solid rgba(61,107,87,.28);
+  font-weight:600;
+}
+.ai-sub{font-size:12.5px;color:var(--ink3);flex:1;min-width:140px}
+.ai-close{
+  border:none;background:transparent;color:var(--ink3);font-size:20px;cursor:pointer;
+  padding:0 4px;line-height:1;margin-left:auto;
+}
+.ai-close:hover{color:var(--accent)}
+#aiInput{
+  width:100%;min-height:76px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:14px;resize:vertical;outline:none;color:var(--ink);background:#fff;
+  line-height:1.65;
+}
+#aiInput:focus{border-color:var(--accent)}
+.ai-row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.ai-row select{
+  padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;
+  font-size:13px;outline:none;background:#fff;color:var(--ink);flex:1;min-width:110px;
+}
+.ai-row select:focus{border-color:var(--accent)}
+.ai-row .go{
+  padding:9px 20px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;
+  font-size:13.5px;cursor:pointer;font-family:inherit;font-weight:500;transition:.18s;
+}
+.ai-row .go:hover{opacity:.88}
+.ai-status{
+  font-size:12.5px;color:var(--ink3);margin-top:12px;min-height:0;transition:.2s;
+}
+.ai-status.err{color:var(--accent)}
+.ai-result{margin-top:14px;display:none}
+.ai-result.on{display:block}
+.rcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px;background:#f8f3e9}
+.rcard .rt{
+  font-size:11px;letter-spacing:.12em;color:var(--ink3);margin-bottom:5px;display:flex;justify-content:space-between;
+}
+.rcard .rt button{
+  border:none;background:none;padding:0;font-size:11.5px;color:var(--ink3);cursor:pointer;
+  text-decoration:underline;font-family:inherit;
+}
+.rcard p{margin:0;font-size:14.5px;line-height:1.7}
+.rcard.warn{background:rgba(155,47,47,.045);border-color:rgba(155,47,47,.2)}
+.rcard.warn p{color:#7a3d3d;font-size:13.5px}
+.rcard.hint{background:rgba(61,107,87,.07);border-color:rgba(61,107,87,.25)}
+.rcard.hint p{color:var(--green);font-size:13px}
+.rcard.match{border-color:var(--accent);background:rgba(155,47,47,.04)}
+.rcard.match .rt{color:var(--accent);letter-spacing:.1em}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:9px 20px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.22s;z-index:99;
+}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- top nav ---------- */
+.topnav{display:flex;gap:6px;justify-content:center;margin:0 0 26px;flex-wrap:wrap}
+.topnav button{
+  border:1px solid transparent;background:transparent;color:var(--ink2);
+  padding:8px 18px;border-radius:20px;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.topnav button:hover{color:var(--accent);background:rgba(201,106,67,.06)}
+.topnav button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.view{display:none}
+.view.on{display:block;animation:fade .26s ease}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ---------- 今日金句 ---------- */
+.quote-card{
+  background:linear-gradient(135deg,#fdf0e4,#fbe7d6);border:1px solid var(--line);
+  border-radius:16px;padding:20px 22px;margin-bottom:18px;
+}
+.q-label{font-size:11px;letter-spacing:.24em;color:var(--accent);margin-bottom:10px}
+.q-text{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:19px;line-height:1.78;
+  color:var(--ink);letter-spacing:.02em;
+}
+.q-btn{
+  margin-top:13px;border:1px solid rgba(201,106,67,.3);background:rgba(255,255,255,.65);
+  color:var(--accent);font-size:12px;padding:5px 13px;border-radius:14px;cursor:pointer;font-family:inherit;
+}
+.q-btn:hover{background:#fff}
+
+/* ---------- 输入卡 ---------- */
+.write-card{
+  background:var(--paper2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:16px;
+}
+.w-label{display:block;font-size:12px;letter-spacing:.14em;color:var(--ink3);margin-bottom:9px}
+#aiInput{
+  width:100%;min-height:92px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+  font-family:inherit;font-size:15px;resize:vertical;outline:none;color:var(--ink);background:#fff;line-height:1.7;
+}
+#aiInput:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(201,106,67,.07)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:12.5px;
+  padding:6px 14px;border-radius:16px;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.chip:hover{border-color:var(--accent2);color:var(--accent)}
+.chip.on{background:rgba(201,106,67,.1);border-color:var(--accent);color:var(--accent)}
+.w-foot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.w-foot .go{
+  background:var(--accent);color:#fff;border:none;padding:11px 26px;border-radius:10px;
+  font-size:14.5px;font-family:inherit;cursor:pointer;font-weight:500;transition:.18s;
+}
+.w-foot .go:hover{background:#b85c37}
+.w-tip{font-size:12px;color:var(--ink3)}
+
+/* ---------- 生成结果 ---------- */
+.ai-status{font-size:13px;color:var(--ink2);margin-bottom:14px;line-height:1.7}
+.ai-status.err{color:var(--accent)}
+.ai-result{display:none}
+.ai-result.on{display:block}
+.rid{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+.rid b{font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;font-weight:600}
+.ssub{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink3);margin-bottom:16px;line-height:1.7}
+.ssub i{font-style:normal;color:var(--accent);font-weight:600}
+
+.scard{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px;
+  transition:.18s;
+}
+.scard:hover{border-color:var(--accent2);box-shadow:0 3px 18px rgba(180,120,80,.07)}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.sname{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:600}
+.sdesc{font-size:11.5px;color:var(--ink3)}
+.stext{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:16.5px;line-height:1.82;
+  margin:0 0 12px;color:var(--ink);letter-spacing:.01em;
+}
+.sact{display:flex;gap:9px}
+.sact button{
+  border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:12px;
+  padding:5px 15px;border-radius:8px;cursor:pointer;font-family:inherit;transition:.18s;
+}
+.sact button:hover{border-color:var(--accent);color:var(--accent)}
+.sact button.prim{background:rgba(201,106,67,.09);border-color:rgba(201,106,67,.45);color:var(--accent)}
+
+.re-gen{
+  display:block;margin:16px auto 0;border:1px solid var(--line);background:var(--paper2);
+  color:var(--ink2);font-size:13px;padding:9px 24px;border-radius:20px;cursor:pointer;font-family:inherit;
+}
+.re-gen:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- 视图标题 ---------- */
+.vh{font-family:"Noto Serif SC","Songti SC",serif;font-size:24px;margin:0 0 8px;letter-spacing:.08em}
+.vn{font-size:13px;color:var(--ink3);margin:0 0 22px;line-height:1.8}
+
+/* ---------- 收藏 / 历史 ---------- */
+.favitem{
+  background:var(--paper2);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;
+}
+.favitem .fi{flex:1;min-width:0}
+.favitem .ft{font-size:11px;color:var(--ink3);letter-spacing:.1em;margin-bottom:5px}
+.favitem p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink)}
+.favitem .fx{display:flex;gap:8px;flex:none}
+.favitem .fx button{
+  border:none;background:none;color:var(--ink3);cursor:pointer;font-size:12px;
+  font-family:inherit;padding:2px;white-space:nowrap;
+}
+.favitem .fx button:hover{color:var(--accent)}
+.empty2{color:var(--ink3);font-size:13.5px;padding:24px 0}
+
+/* ---------- 冷静舱 ---------- */
+.modal{
+  position:fixed;inset:0;background:rgba(51,41,31,.42);display:none;align-items:center;
+  justify-content:center;padding:20px;z-index:60;backdrop-filter:blur(4px);
+}
+.modal.on{display:flex}
+.cd-panel{
+  background:var(--paper2);border-radius:20px;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;
+  padding:26px;box-shadow:0 24px 60px rgba(80,50,30,.24);animation:pop .26s ease;
+}
+@keyframes pop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+.cd-tag{
+  display:inline-block;font-size:11px;letter-spacing:.22em;color:var(--accent);
+  background:rgba(201,106,67,.1);padding:3px 10px;border-radius:5px;margin-bottom:14px;
+}
+.cd-panel h3{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;margin:0 0 14px;letter-spacing:.02em}
+.cd-quote{
+  font-family:"Noto Serif SC","Songti SC",serif;font-size:15px;line-height:1.78;color:var(--ink);
+  background:#fdf1e6;border-radius:10px;padding:12px 14px;margin:0 0 18px;
+}
+.cd-block{margin-bottom:18px}
+.cd-lbl{font-size:12px;color:var(--ink3);letter-spacing:.1em;margin-bottom:8px}
+.cd-lbl b{color:var(--accent);font-size:14px}
+.thermo{display:flex;gap:6px}
+.thermo button{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 3px;
+  font-size:11.5px;cursor:pointer;font-family:inherit;color:var(--ink2);line-height:1.5;transition:.16s;
+}
+.thermo button:hover{border-color:var(--accent2)}
+.thermo button.on{border-color:var(--accent);background:rgba(201,106,67,.09);color:var(--accent);font-weight:600}
+.cd-bar{height:6px;background:var(--line2);border-radius:3px;overflow:hidden}
+.cd-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.cd-risks{font-size:12.5px;color:var(--ink2);line-height:1.85;margin-top:12px;min-height:46px}
+.cd-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.cd-foot button{
+  border-radius:10px;font-size:13.5px;padding:10px 20px;cursor:pointer;font-family:inherit;
+  border:1px solid var(--line);background:transparent;color:var(--ink2);transition:.18s;
+}
+.cd-foot button:hover{border-color:var(--ink3)}
+.cd-foot button#cdSend{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:500}
+.cd-foot button#cdSend:hover{background:#b85c37}
+.cd-foot button#cdSend:disabled{background:#ece1d6;color:#b9a896;border-color:#ece1d6;cursor:not-allowed}
+
+@media(max-width:560px){
+  h1{font-size:34px}
+  header{padding:36px 0 20px}
+  .quote-card{padding:16px 18px}
+  .q-text{font-size:17px}
+  .write-card{padding:16px 16px}
+  .card-hd{padding:14px 15px}
+  .card-bd{padding:0 15px 16px}
+  .lv{padding:10px}
+  .lv .cp{opacity:1}
+  .toolbar{flex-wrap:wrap}
+  .stext{font-size:15.5px}
+  .thermo{flex-wrap:wrap}
+  .thermo button{min-width:60px;flex:0 0 calc(33.333% - 4px)}
+  .topnav button{padding:7px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">嘴替 · 沟通教练</div>
+    <h1>嘴替</h1>
+    <p class="sub">当场帮你说好话，事后帮你修关系。</p>
+    <div class="rule"></div>
+  </header>
+
+  <nav class="topnav" id="topnav">
+    <button data-view="home" class="on">嘴替</button>
+    <button data-view="lib">话术库</button>
+    <button data-view="fallacy">拆解</button>
+    <button data-view="fav">收藏</button>
+  </nav>
+
+  <!-- ===== 首页：嘴替 ===== -->
+  <section class="view on" id="view-home">
+    <div class="quote-card">
+      <div class="q-label">今日金句</div>
+      <div class="q-text" id="dailyQuote">——</div>
+      <button class="q-btn" id="quoteSave">收藏这句</button>
+    </div>
+
+    <div class="write-card">
+      <label class="w-label">对方说了什么</label>
+      <textarea id="aiInput" placeholder="把对方原话贴进来，或说说发生了什么……&#10;例：你这么简单的事都做不好，是不是该反思一下？"></textarea>
+      <div class="chips" id="sceneChips"></div>
+      <div class="w-foot">
+        <button class="go" id="aiRun">帮我回一句</button>
+        <span class="w-tip">Ctrl / ⌘ + Enter</span>
+      </div>
+    </div>
+
+    <div class="ai-status" id="aiStatus"></div>
+    <div class="ai-result" id="aiResult"></div>
+  </section>
+
+  <!-- ===== 话术库 ===== -->
+  <section class="view" id="view-lib">
+    <div class="toolbar">
+      <input id="search" placeholder="搜场景、搜对方原话，比如「被抢功」「你急了」">
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+    <main id="list"></main>
+  </section>
+
+  <!-- ===== 拆解 ===== -->
+  <section class="view" id="view-fallacy">
+    <h2 class="vh">逻辑谬误拆解</h2>
+    <p class="vn">先认出对方用的招，再决定要不要接。认出，就免疫了一半。</p>
+    <div class="tech-grid" id="fallacyGrid"></div>
+
+    <h2 class="vh" style="margin-top:46px">六种回应技法</h2>
+    <p class="vn">话术会过时，技法不会。真正让人接不上话的，是结构。</p>
+    <div class="tech-grid" id="techGrid"></div>
+  </section>
+
+  <!-- ===== 收藏 ===== -->
+  <section class="view" id="view-fav">
+    <h2 class="vh">我的金句</h2>
+    <p class="vn">收藏的句子，随时取用。</p>
+    <div id="favList"></div>
+
+    <h2 class="vh" style="margin-top:46px">最近生成</h2>
+    <p class="vn">只存在你自己的浏览器里，不会上传。</p>
+    <div id="historyList"></div>
+  </section>
+
+  <footer>
+    工具能提高表达质量，但没法保证「吵赢」。<br>
+    真正的高手，赢在不需要赢。
+  </footer>
+</div>
+
+<!-- ===== 情绪冷静舱 ===== -->
+<div class="modal" id="cooldown">
+  <div class="cd-panel">
+    <div class="cd-tag">情绪冷静舱</div>
+    <h3>这句话，确定现在发出去吗？</h3>
+    <p class="cd-quote" id="cdQuote"></p>
+
+    <div class="cd-block">
+      <div class="cd-lbl">先量一下自己的温度</div>
+      <div class="thermo" id="thermo">
+        <button data-temp="1">😌<br>平静</button>
+        <button data-temp="2">🙂<br>不爽</button>
+        <button data-temp="3">😤<br>火大</button>
+        <button data-temp="4">😡<br>上头</button>
+        <button data-temp="5">🤯<br>快炸</button>
+      </div>
+    </div>
+
+    <div class="cd-block">
+      <div class="cd-lbl">留给自己 <b id="cdNum">10</b> 秒</div>
+      <div class="cd-bar"><i id="cdFill"></i></div>
+      <div class="cd-risks" id="cdRisks">先选一个温度，我告诉你这次最容易翻车的地方。</div>
+    </div>
+
+    <div class="cd-foot">
+      <button id="cdCancel">再想想</button>
+      <button id="cdSend" disabled>复制并使用</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const SCENES = [
+  {id:'work',    name:'职场'},
+  {id:'family',  name:'亲戚'},
+  {id:'love',    name:'亲密关系'},
+  {id:'stranger',name:'陌生人'},
+  {id:'online',  name:'网上'},
+  {id:'friend',  name:'朋友'},
+  {id:'sharp',   name:'硬核回怼'}
+];
+
+const TECHS = [
+  {n:'01', name:'反问', pr:'把举证责任推回给对方。谁主张，谁举证。', eg:'“你这么说，是有具体依据吗？”'},
+  {n:'02', name:'归谬', pr:'顺着对方的逻辑往下推，推到他自己都不敢认。', eg:'“所以按你的意思，我这活儿以后都不用做了？”'},
+  {n:'03', name:'镜像', pr:'把对方的话原样复述一遍，让他自己听清。', eg:'“你刚说的是‘你怎么这么笨’，是这个意思吗？”'},
+  {n:'04', name:'换层', pr:'不纠缠事实，直接跳到规则、感受或解决方案。', eg:'“先不说谁对，这事该怎么解决？”'},
+  {n:'05', name:'幽默', pr:'自嘲加反转，把对方的力卸掉，让他一拳打空。', eg:'“你说得对，我这人唯一的缺点就是听不进对的。”'},
+  {n:'06', name:'断电', pr:'不接招，一句收尾，转身离场。最省力，也最有力。', eg:'“我们改天再聊。”'}
+];
+
+const CARDS = [];
+
+/* ---------- 职场 ---------- */
+CARDS.push(
+{id:'w01',s:'work',t:'被当众说「这么简单都不会」',q:'这么简单都不会？',
+ a:'用贬低你的能力来抬高自己，攻击点在“人”，不在“事”。',
+ l1:'这块我确实还在熟悉，你之前做过，能不能带我看一下关键点？',
+ l2:'我可以学，但当众说“这么简单”帮不到进度。有问题我们私下对。',
+ l3:'这个会上不展开，会后我单独找你。',
+ x:'别说“你行你来”。这等于把自己拉到同一层，还送了对方一个表演舞台。',
+ n:'会后单独确认一次职责边界，把“简单”落到具体标准上。'},
+
+{id:'w02',s:'work',t:'被甩锅',q:'这块不是你负责的吗？',
+ a:'把责任前移到你身上，本质是不想留痕。',
+ l1:'我确认一下，这块当时的分工记录是怎么写的？',
+ l2:'我手上没有这块的授权和资源，直接接会出问题，我们先对齐分工。',
+ l3:'如果一定要我接，麻烦你在群里确认责任范围，我按新分工做。',
+ x:'别急着解释“我当时说了……”。先要证据，再谈责任。',
+ n:'口头分工出事时等于没有。把分工写进邮件或群公告。'},
+
+{id:'w03',s:'work',t:'功劳被抢',q:'这个项目主要是我推动的。',
+ a:'把你的执行说成他的战略，模糊贡献边界。',
+ l1:'对，方向是你在推，落地这块我做了 A 和 B，正好一起说清楚。',
+ l2:'我补充一下具体分工：A 部分我做的，B 部分他做的，这样复盘也好追溯。',
+ l3:'具体交付记录我整理了一版，发群里供参考。',
+ x:'别当场争“明明是我做的”，用事实清单说话，比情绪有力得多。'},
+
+{id:'w04',s:'work',t:'阴阳你全靠运气',q:'有些人就是命好。',
+ a:'把别人的努力归因于运气，是一种隐蔽的贬低。',
+ l1:'运气是有一点，不过这次方案我改了几版，回头可以给你看看过程。',
+ l2:'我更愿意聊具体的事。如果我哪里做得不够，你直说，我改。',
+ l3:'这个话题我就不接了，工作上的问题随时找我。',
+ x:'别顺着“我命好”自嘲或解释。一旦接受这个前提，你就已经输了。'},
+
+{id:'w05',s:'work',t:'用画饼替代谈钱',q:'年轻人不要太看重钱。',
+ a:'用价值观话术替代真实的薪酬讨论。',
+ l1:'我理解公司的节奏，也想确认一下我的成长路径和对应的回报标准。',
+ l2:'看重钱和看重成长不冲突。做到什么程度，对应什么待遇？',
+ l3:'这些我们放到绩效沟通里谈，我先整理一下诉求。',
+ x:'别去辩论“该不该看重钱”，那是价值观之争。把话题拉回“标准是什么”。'},
+
+{id:'w06',s:'work',t:'以「为你好」干涉',q:'我这是为你好。',
+ a:'用善意包装控制，让你连反驳都显得不近人情。',
+ l1:'我知道你是好意，不过这件事我想按自己的方式试试。',
+ l2:'为我好我收到了，但决定我自己做，结果我也自己承担。',
+ l3:'这件事我们到此为止，聊点别的吧。',
+ x:'别去论证“你到底是不是为我好”，那是无底洞。只回应“决定权归谁”。'},
+
+{id:'w07',s:'work',t:'被指责准点下班',q:'大家都没走，你怎么先走了？',
+ a:'用群体压力替代制度，考验你的从众程度。',
+ l1:'我今天的任务收尾了，明天的事列了清单，早上优先处理。',
+ l2:'我的工作在上班时间完成了。有紧急的，你直接说，我留下。',
+ l3:'我先走了，有事随时电话。',
+ x:'别解释“我家里有事”。一旦给出私事理由，等于承认准点走需要理由。'},
+
+{id:'w08',s:'work',t:'不谈事只谈态度',q:'你这态度有问题。',
+ a:'不谈事实谈态度，是最省力的否定方式。',
+ l1:'可能我表达得急了，我重新说一遍：具体的问题是……',
+ l2:'我们可以聊事。你指一下哪句话让你不舒服，我改表达，但结论我想说清楚。',
+ l3:'如果只谈态度不谈事，这个沟通推进不了，我们先放一放。',
+ x:'别急着自证“我态度没问题”，那会被拖进一个没有标准的战场。'},
+
+{id:'w09',s:'work',t:'无依据否定方案',q:'我觉得这个不行。',
+ a:'不给理由的否定，成本为零，代价全由你承担。',
+ l1:'具体是哪部分有问题？我按你的点改。',
+ l2:'“不行”我没法改。你给一个判断标准，或者指出一个具体风险，我马上调整。',
+ l3:'那我按这版推进，你后续有具体意见随时提。',
+ x:'别追问“为什么不行”超过一次。问一次要理由，要不到就往前走。'},
+
+{id:'w10',s:'work',t:'被反复打断',q:'你先听我说完。',
+ a:'用“你没听完”取消你的发言权。',
+ l1:'好，你说完我补一句。',
+ l2:'我刚说到第三点被打断了。给我三十秒说完，之后你想说多久都行。',
+ l3:'等你说完我再说。',
+ x:'别提高音量抢话，那正中下怀。用“三十秒”这种可量化的请求，最有力。'},
+
+{id:'w11',s:'work',t:'成事归他，败事归你',q:'成了是我的策略，没成是你执行不行。',
+ a:'结果导向的双重标准：赢了拿走，输了甩开。',
+ l1:'那我们把过程也复盘一下，策略和执行分别起了什么作用。',
+ l2:'执行有问题我认，但策略调整过三次，这部分我们得一起看。',
+ l3:'复盘我出一份文档，按时间线写，大家一起对。',
+ x:'别争论“到底是谁的问题”，用时间线把过程摊开，比辩论有效。'},
+
+{id:'w12',s:'work',t:'被打听工资',q:'你一个月多少钱？',
+ a:'以关心为名的越界试探。',
+ l1:'够花，你呢？',
+ l2:'这个我不太方便说，公司也不建议互相透露。',
+ l3:'这个就不聊了。',
+ x:'别给模糊数字，也别解释为什么不说。一句“不方便”就是完整答案。'},
+
+{id:'w13',s:'work',t:'用「有人干」压价',q:'你不干有的是人干。',
+ a:'用稀缺性恐惧压制你的议价空间。',
+ l1:'我相信公司能找到合适的人，我这边会把手上的事交接清楚。',
+ l2:'如果公司觉得我的产出不匹配，我们可以谈标准；用“有人干”来谈，谈不出结果。',
+ l3:'那这件事交给流程和制度来判断吧。',
+ x:'别急着表忠心或证明自己不可替代，那等于接受了“你随时可以被换掉”这个前提。'},
+
+{id:'w14',s:'work',t:'被塞临时急活',q:'这个很急，今晚给我。',
+ a:'把自己的时间管理问题，转移成你的加班义务。',
+ l1:'我手上还有 A 和 B，今晚做这个，那两个会延后，你确认优先级。',
+ l2:'今晚可以出一版初稿，完整版要到明天中午。你看哪个更合适？',
+ l3:'这个时间点我做不到，最早明天上午十点。',
+ x:'别直接说“好的”。先摆出手上的事，把“取舍”交回给对方。'},
+
+{id:'w15',s:'work',t:'反问式羞辱',q:'你自己觉得合适吗？',
+ a:'用反问让你自我审查，把审判权交给他。',
+ l1:'我觉得合适，理由是这样的……',
+ l2:'你如果有具体意见可以直接说，反问我不太好回答。',
+ l3:'我的判断是合适的。如果你不认同，可以明确指出来。',
+ x:'别真的开始反思“我是不是不合适”。反问句的陷阱，就是让你自我怀疑。'},
+
+{id:'w16',s:'work',t:'想法被说「很幼稚」',q:'这个想法很幼稚。',
+ a:'用评价代替论证，一句话否定你的思考成本。',
+ l1:'可能我说得太粗了。核心是想解决 X，你觉得哪块不成立？',
+ l2:'“幼稚”是评价，不是理由。你指一个具体不可行的点，我认。',
+ l3:'那我先把想法写成文档，大家看着评估。',
+ x:'别急着证明自己“不幼稚”，越证明越像。把评价换成问题，是最好的反击。'}
+);
+
+/* ---------- 亲戚 ---------- */
+CARDS.push(
+{id:'f01',s:'family',t:'被催婚',q:'多大了还不结婚？',
+ a:'把人生进度当成公共议题，本质是找话题，不是真关心。',
+ l1:'在看了，有合适的给您发喜糖。',
+ l2:'这事我有自己的节奏，您放心，好事一定通知您。',
+ l3:'咱们聊点别的吧，说说您最近去哪儿玩了？',
+ x:'别解释“为什么还没结”。一解释，就默认了“该结”这个前提。'},
+
+{id:'f02',s:'family',t:'被催生',q:'什么时候要孩子？',
+ a:'把私人生育计划变成饭桌议题。',
+ l1:'在计划里，顺其自然。',
+ l2:'这个我们俩自己商量着来，有好消息肯定说。',
+ l3:'这个就不聊了，来，吃菜。',
+ x:'别说“再等等”或者“压力大”，那会引来一整轮劝说。'},
+
+{id:'f03',s:'family',t:'被拿来和别人比',q:'你看人家 XXX，孩子都会打酱油了。',
+ a:'用别人的进度表，来定义你的生活。',
+ l1:'XXX 挺厉害的，我这边也有自己的安排。',
+ l2:'各人有各人的时间表，我这几年过得挺值。',
+ l3:'那 XXX 确实好，改天您多跟 TA 聊聊，我先吃口菜。',
+ x:'别贬低 XXX 来抬高自己，也别自嘲“我不行”。那都是接了这个比较的框架。'},
+
+{id:'f04',s:'family',t:'被打听收入',q:'一个月挣多少？',
+ a:'以关心的名义做价值评估。',
+ l1:'够生活，也够给您买礼物。',
+ l2:'这个就不说了，说了您还得替我操心。',
+ l3:'反正饿不着，您放心。',
+ x:'别报数字。一旦报出来，接下来就是“那谁谁挣多少”的比较。'},
+
+{id:'f05',s:'family',t:'被指教怎么带娃',q:'孩子不能这么惯。',
+ a:'用过来人身份直接下判断，不问你家的实际情况。',
+ l1:'您说的有道理，我们也在摸索。',
+ l2:'每家情况不一样，我们试过几种方法，目前这个最适合他。',
+ l3:'孩子的事我们心里有数，您就负责宠他就行。',
+ x:'别列举育儿理论去说服。饭桌上没人想听讲座，笑着接住再轻轻挡回去最有效。'},
+
+{id:'f06',s:'family',t:'被评论身材',q:'是不是胖了？',
+ a:'把身体当公共谈资，还伪装成关心。',
+ l1:'是有点，最近吃得好。',
+ l2:'我更关注身体指标，体重这事就不当话题了。',
+ l3:'胖点好，扛冻。',
+ x:'别解释“我在减肥”。那等于承认体重需要向人报备。'},
+
+{id:'f07',s:'family',t:'读书被说没用',q:'读那么多书有什么用？',
+ a:'用“有用”这一把尺子，量掉你所有的积累。',
+ l1:'用处说不上来，但遇到事的时候心里有底。',
+ l2:'我读书不是为了立刻换成钱，是为了少被忽悠。',
+ l3:'挺好用的，至少现在能跟您把这话聊明白。',
+ x:'别列举“读书的十大好处”，越列越像在说服自己。'},
+
+{id:'f08',s:'family',t:'被安排职业',q:'还是考公务员稳定。',
+ a:'把自己的风险偏好，强加给你的人生。',
+ l1:'稳定确实好，我也考虑过，不过我更喜欢现在这条路。',
+ l2:'我想要的不只是稳定。这份工作我能看到三年后的自己。',
+ l3:'您的好意我记着，路我自己走。',
+ x:'别去论证“体制内也不好”。那会变成一场没有输赢的辩论。'},
+
+{id:'f09',s:'family',t:'被催二胎',q:'一个孩子太孤单了。',
+ a:'用想象中的孤独，替你决定生育数量。',
+ l1:'孤单这个事我们也在观察，看他性格。',
+ l2:'一个孩子怎么养，我们想清楚了才做决定。',
+ l3:'这事我们夫妻定，您享福就好。',
+ x:'别说“养不起”。那会立刻引来“我们帮你带”的新一轮攻势。'},
+
+{id:'f10',s:'family',t:'被亲戚借钱',q:'都是一家人，你还能不帮？',
+ a:'用亲情包装一个财务请求，让你无法拒绝。',
+ l1:'我这边资金也紧，能拿出来的是这么多，你看行不行。',
+ l2:'亲戚之间借钱最容易伤感情。我能帮的是 X，超出这部分我确实没有。',
+ l3:'这个数我拿不出来，别的忙我能帮。',
+ x:'别说“我回去问问”。模糊的拖延会让对方觉得有戏，还会不断来问。'},
+
+{id:'f11',s:'family',t:'被说「不懂事」',q:'你怎么这么不懂事？',
+ a:'“懂事”的定义权在他手上，你永远达不到。',
+ l1:'可能我哪里做得不周到，你直接说是哪件事？',
+ l2:'我愿意配合，但“懂事”没有标准。你说具体的事，我做。',
+ l3:'我按我的方式做人，您有意见我听着。',
+ x:'别急着解释“我其实很懂事”。那等于接受了这场考试。'},
+
+{id:'f12',s:'family',t:'被和兄弟姐妹比',q:'你哥当年可比你省心。',
+ a:'用同一把尺子，量两个完全不同的人。',
+ l1:'我哥确实挺不错的，我也有我的活法。',
+ l2:'比来比去没什么意思，我们俩的好，您都享着。',
+ l3:'那您就多夸夸我哥，我不吃醋。',
+ x:'别去争“我哪里比他强”。那是在别人的赛道上跑步。'},
+
+{id:'f13',s:'family',t:'被翻陈年恩情',q:'你小时候我还抱过你呢。',
+ a:'用陈年恩情，兑换今天的服从。',
+ l1:'那我得好好谢谢您，改天请您吃饭。',
+ l2:'您对我的好我记着。不过这件事，我想按自己的判断来。',
+ l3:'恩情是恩情，事情是事情，咱们分开算。',
+ x:'别否定对方的付出。只需要把“恩情”和“决定权”分开。'},
+
+{id:'f14',s:'family',t:'被用年资压制',q:'我吃的盐比你吃的米多。',
+ a:'用年资替代论证，堵住你的嘴。',
+ l1:'您经验确实比我多，那您帮我看看，我这么做有什么风险？',
+ l2:'盐吃得多是事实，但这件事的具体情况，我比您清楚。',
+ l3:'您的意见我记下了，决定我来做。',
+ x:'别去比“谁懂得多”。把对方从“决策者”换成“顾问”，是最体面的解法。'}
+);
+
+/* ---------- 亲密关系 ---------- */
+CARDS.push(
+{id:'l01',s:'love',t:'被翻旧账',q:'上次你不也是这样？',
+ a:'把当下的问题换成历史清算，让讨论永远无法收敛。',
+ l1:'上次的事我们聊过了。今天先说这件事，可以吗？',
+ l2:'如果上次还有没解决的，我们单独找时间聊。现在混在一起，谁也说不清。',
+ l3:'一次只聊一件，不然我们又要绕圈子了。',
+ x:'别跟着翻回去自证。一旦开始比“谁错得更多”，就永远没有结论。'},
+
+{id:'l02',s:'love',t:'被冷暴力',q:'（不回应，摔门）',
+ a:'用沉默制造不确定，让你在焦虑里主动妥协。',
+ l1:'我知道你现在不想说话。等你想聊了，我在这儿。',
+ l2:'不说话比吵架更伤人。我们可以吵，但别用沉默罚我。',
+ l3:'我先不打扰你了。等你愿意谈，我们再谈。',
+ x:'别追着问“你到底怎么了”十遍。那是在给他的沉默加价。'},
+
+{id:'l03',s:'love',t:'被情绪勒索',q:'你要是真的在乎我，就不会……',
+ a:'用“爱不爱”给具体分歧定性，让你无法就事论事。',
+ l1:'我在乎你，这是另一件事。我们现在说的是这件具体的事。',
+ l2:'在乎和同意不是一回事。我可以很在乎你，同时不同意这件事。',
+ l3:'别拿这个来考验我，我不接这个考法。',
+ x:'别急着证明“我真的很在乎”。越证明，这句话越会被反复使用。'},
+
+{id:'l04',s:'love',t:'被拿别人比较',q:'别人男朋友 / 女朋友都……',
+ a:'用想象中的完美样本，否定你真实的付出。',
+ l1:'那具体是希望我做到什么？我想听你的版本，不是别人的版本。',
+ l2:'别人也有别人看不到的问题。你想要什么，直接跟我说。',
+ l3:'我不跟别人比，也希望你别拿我跟别人比。',
+ x:'别问“我哪里不如他”。那会让你进入一场你永远赢不了的竞赛。'},
+
+{id:'l05',s:'love',t:'被说「你想多了」',q:'你想多了，你太敏感了。',
+ a:'否认你的感受，让你逐渐怀疑自己的判断力。',
+ l1:'可能我确实敏感，不过我当时的感觉是这样的……',
+ l2:'我不需要你同意我的感受，但请你别替我定义它。',
+ l3:'我们先冷静，等能彼此尊重的时候再聊。',
+ x:'别急着承认“是我太敏感了”。感受不需要被批准，只需要被听见。'},
+
+{id:'l06',s:'love',t:'被消极对抗',q:'随便你。',
+ a:'表面顺从，实质撤退，把选择的后果全甩给你。',
+ l1:'“随便”我听着有点难受。你是真的都行，还是不想聊？',
+ l2:'如果是累了，我们明天再说。如果是不想聊，你也告诉我一声。',
+ l3:'那我自己定，事后别翻这个。',
+ x:'别在“随便”之后反复追问三遍。那只会让你显得在乞求回应。'},
+
+{id:'l07',s:'love',t:'被偷换话题',q:'你别扯这个，先说你的问题。',
+ a:'用“你的问题”打断你的表达，维持议题控制权。',
+ l1:'行，我的问题我认。说完我们再说刚才那件事。',
+ l2:'两件事都重要，但得一件一件来。你先让我说完这件。',
+ l3:'我们列一下，一件一件说，说完就结束。',
+ x:'别被带着跑。每次平静地回到同一个问题上，是最有效的抵抗。'},
+
+{id:'l08',s:'love',t:'被恩情绑架',q:'我为你付出了这么多。',
+ a:'把过去的付出，变成今天的筹码。',
+ l1:'你做的我都看在眼里，我也很感激。这件事我们还是单独说。',
+ l2:'我很感谢你，但付出不该变成让我必须同意你的理由。',
+ l3:'我们别算账。算起来，两个人都会受伤。',
+ x:'别回“我也为你做了很多”。那会变成一场互相计分的比赛。'},
+
+{id:'l09',s:'love',t:'被当众贬低',q:'（饭桌上）TA 就这样，什么都做不好。',
+ a:'在他人面前削弱你，同时表演自己的委屈。',
+ l1:'我在呢，这话你当面跟我说就行。',
+ l2:'有意见回家说，别在外人面前下判断。',
+ l3:'这个话题到此为止，我们回去再聊。',
+ x:'别在饭桌上争辩“我不是这样”，那只会给对方更多表演空间。当场只设边界，不辩论。'},
+
+{id:'l10',s:'love',t:'情绪被否定',q:'这有什么好哭的？',
+ a:'用自己的标准，裁决你的情绪是否合格。',
+ l1:'我确实有点难受，让我缓一会儿。',
+ l2:'我不需要你觉得值得，我只是需要一点时间。',
+ l3:'我先自己待会儿，好了我找你。',
+ x:'别急着解释“我为什么哭”。解释得越清楚，越像在申请许可。'},
+
+{id:'l11',s:'love',t:'被查岗质疑',q:'你刚才跟谁在一起？',
+ a:'用怀疑替代信任，让你为清白持续举证。',
+ l1:'跟同事吃饭，说了你也不认识。',
+ l2:'我可以告诉你，但我不接受每一次都要证明。',
+ l3:'这件事我说到这儿。信任的问题，我们改天认真聊。',
+ x:'别赌气说“你查啊”，也别把聊天记录全交出去。一次让步，会变成常态。'},
+
+{id:'l12',s:'love',t:'被分手威胁',q:'你要是走了我怎么办？',
+ a:'用自我伤害的叙事，把你困在原地。',
+ l1:'我不想走到那一步。但我们现在的问题，需要一起解决。',
+ l2:'你的难过我看见了。但我留下，得是因为我想留，不是因为我不敢走。',
+ l3:'我们都冷静一下，明天再谈。',
+ x:'别因为愧疚立刻妥协。靠愧疚维持的关系，通常撑不过第二次。'},
+
+{id:'l13',s:'love',t:'被否认共同记忆',q:'我什么时候说过这话？',
+ a:'否认共同记忆，让你怀疑是不是自己记错了。',
+ l1:'可能我们记的不一样。当时大概是这么说的……',
+ l2:'我记得很清楚，也有聊天记录。我不是要追究，是想把事情说清楚。',
+ l3:'那我们以后重要的事都留个文字，省得再争。',
+ x:'别急着说“可能是我记错了”。先确认事实，再决定要不要让。'},
+
+{id:'l14',s:'love',t:'用亲密取消边界',q:'我们之间还需要计较这个？',
+ a:'用亲密关系，要求你放弃合理的边界。',
+ l1:'不是计较，是我确实在意这个。',
+ l2:'越亲近越要说清楚，不然小事会攒成大事。',
+ l3:'这件事我认真，不是开玩笑。',
+ x:'别被“你怎么这么计较”带偏。把“计较”换成“我重视”，立场一样，姿态不同。'}
+);
+
+/* ---------- 陌生人 ---------- */
+CARDS.push(
+{id:'s01',s:'stranger',t:'被插队',q:'我就站这儿，怎么了？',
+ a:'用身体占位和挑衅语气，测试你的底线。',
+ l1:'不好意思，队尾在后面。',
+ l2:'大家都在排队，麻烦你到后面去。',
+ l3:'（对店员）麻烦按排队的顺序来。',
+ x:'别跟他争“谁先来的”。把裁判权交给现场的工作人员，最省力。'},
+
+{id:'s02',s:'stranger',t:'被行李占座',q:'这个位置我放东西了。',
+ a:'用物品宣告所有权，成本极低。',
+ l1:'不好意思，这座位是坐人的，东西能挪一下吗？',
+ l2:'我买了这排的票，麻烦你把东西收一下。',
+ l3:'（对乘务员）麻烦帮我处理一下这个座位。',
+ x:'别自己动手挪别人的东西，也别站那儿等。直接找工作人员。'},
+
+{id:'s03',s:'stranger',t:'遛狗不牵绳',q:'我家狗不咬人。',
+ a:'用一句不可验证的保证，抵消公共规则。',
+ l1:'我家孩子怕狗，麻烦牵一下绳。',
+ l2:'不咬人也得牵绳，这是规定。',
+ l3:'（拍照）那我只能打物业 / 城管电话了。',
+ x:'别争论“狗到底咬不咬人”，那是个无法验证的命题。只谈规定。'},
+
+{id:'s04',s:'stranger',t:'外放声音',q:'（地铁上大声刷视频）',
+ a:'用音量侵占公共空间，赌没人开口。',
+ l1:'不好意思，能戴个耳机吗？',
+ l2:'声音有点大，麻烦小一点。',
+ l3:'（对乘务员）麻烦提醒一下这位乘客。',
+ x:'别用更大的声音对抗。多数人只是没意识到，一句平静的提醒就有效。'},
+
+{id:'s05',s:'stranger',t:'禁烟区抽烟',q:'就一根，很快。',
+ a:'用“量小”来换“违规”的通行证。',
+ l1:'不好意思，这里不能抽烟。',
+ l2:'这边是禁烟区，麻烦掐一下。',
+ l3:'（对工作人员）这边有人抽烟。',
+ x:'别自己上手去灭，也别骂人。只说规则和事实。'},
+
+{id:'s06',s:'stranger',t:'撞人不道歉',q:'（撞到你，头也不回）',
+ a:'用沉默，否认发生过的事。',
+ l1:'不好意思，你撞到我了。',
+ l2:'你撞到我，至少说一句吧。',
+ l3:'（提高音量，让周围听见）你撞了人，连句道歉都没有？',
+ x:'别追上去拉扯，也别上手。把话说到周围人都能听见，比动手有力。'},
+
+{id:'s07',s:'stranger',t:'停车挡道',q:'我马上就走。',
+ a:'用“马上”无限延长占用时间。',
+ l1:'好的，那我等五分钟。',
+ l2:'我这边真有急事，麻烦你现在挪一下。',
+ l3:'（拍照）那我叫物业 / 交警来处理。',
+ x:'别站在车边上生闷气，更别划车。给一个明确时限，超时就找管理方。'},
+
+{id:'s08',s:'stranger',t:'快递丢件 / 损坏',q:'放门口了，丢了不关我事。',
+ a:'用“已送达”的系统状态，回避实际责任。',
+ l1:'我没有授权放门口，麻烦你调一下签收记录。',
+ l2:'按规定应该送到我手上或者驿站。这次我先找平台，你配合一下。',
+ l3:'那我走平台投诉流程，需要的话会联系你。',
+ x:'别跟快递员纠缠对错。直接找平台客服，效率和结果都好得多。'},
+
+{id:'s09',s:'stranger',t:'邻居噪音',q:'这都几点了还吵？',
+ a:'用时间或“我也没办法”当挡箭牌。',
+ l1:'不好意思，我这边有点声音，我注意一下。',
+ l2:'晚上十点后麻烦轻一点，我家有老人 / 孩子在休息。',
+ l3:'（记录时间与频次）我先跟物业反映，还这样我们再谈。',
+ x:'别第一次就上门兴师问罪。先留证据、走物业，后面才有主动权。'},
+
+{id:'s10',s:'stranger',t:'道德绑架式让座',q:'年轻人让个座怎么了？',
+ a:'用年龄换特权，把请求变成命令。',
+ l1:'不好意思，我今天身体不太舒服。',
+ l2:'我需要这个座位。如果您确实有困难，可以找乘务员协调。',
+ l3:'（戴上耳机，不再回应）',
+ x:'别解释一大堆理由。一句“我需要”就够，解释越多越像在辩论。'},
+
+{id:'s11',s:'stranger',t:'未经同意被拍',q:'（镜头直接对着你）',
+ a:'用“公共场合”当免责理由。',
+ l1:'不好意思，麻烦别拍我。',
+ l2:'请你把镜头移开，没有经过我同意不要拍。',
+ l3:'（伸手遮挡）再拍我报警了。',
+ x:'别去抢手机，那会让你从有理变没理。挡住、明确拒绝、必要时报警。'},
+
+{id:'s12',s:'stranger',t:'电梯硬挤',q:'（门没开就往里挤）',
+ a:'用“赶时间”替代基本的先后秩序。',
+ l1:'麻烦先让里面的人出来。',
+ l2:'请等下一趟，这里已经满了。',
+ l3:'（伸手挡在门口）先出后进。',
+ x:'别用身体硬顶，容易被反咬“你推人”。用一句明确的话加一个手势。'},
+
+{id:'s13',s:'stranger',t:'代排加塞',q:'我帮我朋友排的。',
+ a:'用“替人排队”，把一个人变成两个人。',
+ l1:'一个人排一个位置，麻烦你朋友自己来排。',
+ l2:'后面这么多人都在等，这样对大家不公平。',
+ l3:'（对工作人员）这边有人代排，麻烦处理一下。',
+ x:'别跟前面的人吵。直接找维持秩序的人，一句话就解决。'}
+);
+
+/* ---------- 网上 ---------- */
+CARDS.push(
+{id:'o01',s:'online',t:'杠精一句「就这？」',q:'就这？',
+ a:'用极低成本的一句话，激你长篇自证。',
+ l1:'嗯，就这。',
+ l2:'你有更好的，发出来看看，我学习。',
+ l3:'（不回复）',
+ x:'别写三百字证明“不止这”。对这类话，最有效的回应是字数比他还少。'},
+
+{id:'o02',s:'online',t:'道德绑架式提问',q:'你这么有钱怎么不捐？',
+ a:'用别人的钱包，做自己的道德表演。',
+ l1:'我捐不捐、捐多少，不需要公示。',
+ l2:'我做过什么不用向你汇报。你要捐，链接我可以发你。',
+ l3:'（不回复）',
+ x:'别晒捐款记录自证。那等于承认你有义务向陌生人交代。'},
+
+{id:'o03',s:'online',t:'地域攻击',q:'你们那儿的人是不是都这样？',
+ a:'用地域标签，替代对具体人的判断。',
+ l1:'我代表不了那儿的人，你也代表不了你这儿的。',
+ l2:'按地域判断人，这个逻辑放哪儿都站不住。',
+ l3:'（不回复）',
+ x:'别列举“我们那儿出了多少名人”。你越证明，越是在接受“地域决定人”这个前提。'},
+
+{id:'o04',s:'online',t:'人身攻击',q:'你这种人就是……',
+ a:'不谈观点谈人格，是辩论失败后的常规操作。',
+ l1:'我们聊的是这件事，不是我这个人。',
+ l2:'你开始评价我这个人了，说明这个话题你已经没什么可说的。',
+ l3:'（不回复）',
+ x:'别回骂，也别解释“我不是这种人”。对方已经放弃论证，你没有义务继续。'},
+
+{id:'o05',s:'online',t:'偷换概念',q:'你反对 A，就是支持 B。',
+ a:'用二元对立抹掉中间地带，逼你站队。',
+ l1:'我反对 A，不等于我支持 B。这两件事我分开看。',
+ l2:'这是典型的假两难。中间还有很多别的选项。',
+ l3:'（不回复）',
+ x:'别掉进“那你说怎么办”的陷阱。先指出逻辑漏洞，再决定要不要给方案。'},
+
+{id:'o06',s:'online',t:'无依据断言',q:'我说的就是事实。',
+ a:'用语气强度，冒充证据强度。',
+ l1:'有来源吗？方便发一下，我去看。',
+ l2:'没有依据的断言，我当作观点，不当作事实。',
+ l3:'（不回复）',
+ x:'别回“你有什么证据”然后被拖进拉锯。问一次，没有就走。'},
+
+{id:'o07',s:'online',t:'被贴情绪标签',q:'你急了 / 你破防了。',
+ a:'用贴标签，取消你继续表达的资格。',
+ l1:'我没急，我在讲道理。',
+ l2:'讨论问题不需要情绪合格证。你有观点就说观点。',
+ l3:'（不回复）',
+ x:'别连着发三条证明“我没急”。那画面确实很像急了。'},
+
+{id:'o08',s:'online',t:'阴阳怪气',q:'呵呵，懂的都懂。',
+ a:'用暗示代替论证，让你无从反驳。',
+ l1:'我不懂，你展开说说。',
+ l2:'“懂的都懂”通常意味着，说不出具体的东西。',
+ l3:'（不回复）',
+ x:'别追问“你什么意思”三遍。要一次，要不到就撤。'},
+
+{id:'o09',s:'online',t:'被群体刷屏嘲讽',q:'（一群人跟着刷屏嘲讽）',
+ a:'用人数替代道理，制造孤立感。',
+ l1:'人多不代表对，我说的是这件事本身。',
+ l2:'（补充一次完整观点，然后退出）',
+ l3:'（关闭提醒，不再看）',
+ x:'别在群里跟十个人吵。把观点说清楚一遍然后离场，是唯一体面的赢法。'},
+
+{id:'o10',s:'online',t:'造谣式质疑',q:'听说你那个奖是买的？',
+ a:'用“听说”规避责任，把举证压力丢给你。',
+ l1:'听谁说的？可以让他当面跟我说。',
+ l2:'“听说”两个字不构成指控。你要说，就拿证据说。',
+ l3:'（保留截图，走平台举报）',
+ x:'别急着解释“我是怎么得到的”。那等于默认了需要自证。先要来源。'},
+
+{id:'o11',s:'online',t:'祸及家人',q:'（开始问候家人）',
+ a:'突破讨论边界，用最低成本激怒你。',
+ l1:'（直接举报并拉黑）',
+ l2:'（只发一句）你越界了。',
+ l3:'（不回复）',
+ x:'别回骂家人，也别写长文控诉。这一步只需要动作，不需要语言。'},
+
+{id:'o12',s:'online',t:'双标指责',q:'凭什么你能说，我不能说？',
+ a:'用形式上的对等，掩盖内容上的不同。',
+ l1:'我说的是这件事，你说的是我这个人。不一样。',
+ l2:'表达观点和攻击别人，不是同一种行为。',
+ l3:'（不回复）',
+ x:'别陷入“那你刚才也……”的互相指认。只区分行为类型，不比较次数。'},
+
+{id:'o13',s:'online',t:'拉踩式比较',q:'比 XX 差远了。',
+ a:'用第三方当武器，避免直接冲突。',
+ l1:'XX 确实不错，我做的是另一件事。',
+ l2:'拿别人来比较，说明你对我这件事本身没什么意见。',
+ l3:'（不回复）',
+ x:'别去贬低 XX。那会让第三方也下场，把一对一的对话变成混战。'}
+);
+
+/* ---------- 情侣 / 亲密关系（补充） ---------- */
+CARDS.push(
+{id:'iv01',s:'love',t:'被说「你从来都不在乎我」',q:'你从来都不在乎我的感受！',
+ a:'用「从来」把一次具体的事，升级成对你整个人格的判决。',
+ l1:'我在乎你，也在乎你现在的感受。但「从来」让我有点慌，告诉我是哪一刻。',
+ l2:'「从来」这个词先放一放。你说的是哪件事？讲清楚比互相下定义有用。',
+ l3:'我在乎。但「从来」这两个字，能不能换成「这次」？',
+ x:'别回「我哪有从来」。一旦开始证明「我也有在乎的时候」，你就在为一个不存在的指控自证。',
+ n:'「从来」「总是」「每次都」是三个危险词。把它们换回具体时间，吵架才能落地。'},
+
+{id:'iv02',s:'love',t:'承诺被翻旧账',q:'每次都说改，你改过吗？',
+ a:'用累计的失望压过这一次，让你无从辩解。',
+ l1:'你失望有理由，我不辩解。但请看这一次我打算怎么做，而不是过去那些没做到。',
+ l2:'你说得对，我之前有没做到的地方。这次定一个你能看得见的改法，而不是再说一遍「我改」。',
+ l3:'空话我不说了，你盯着我这周的做法。',
+ x:'别说「我这次真的改」。这句话已经失效了，说第四遍只会让对方更确信前三次是敷衍。',
+ n:'承诺失效后，唯一有效的修复是「可验证的小动作」，不是更用力的保证。'}
+);
+
+/* ---------- 职场（补充） ---------- */
+CARDS.push(
+{id:'wk17',s:'work',t:'数据出错被质疑能力',q:'这个数据怎么又错了？是不是没检查？',
+ a:'用一个「又」字暗示你长期不靠谱，把偶发问题变成习惯性失职。',
+ l1:'是我疏漏，抱歉影响你进度。已修正并加了复核，不会再出同样问题。',
+ l2:'错误我认，但复盘下来是口径没对齐，不是漏检。已重新核过一版，十分钟发你。',
+ l3:'错在我，已修正，十分钟给新版。',
+ x:'别急着解释「我检查了」。结果已经错了，解释流程只会像在推责任。'},
+
+{id:'wk18',s:'work',t:'方案被一句「没新意」否掉',q:'这方案没什么新意，重做吧。',
+ a:'用「没新意」这种无法验证的评价，代替具体标准。',
+ l1:'我接受这个反馈。如果有具体期待，我会改得更准，也省双方时间。',
+ l2:'能说说是哪部分没达到预期吗？方向、论据还是呈现？我按标准改，避免再跑偏。',
+ l3:'方向指一下，我今天改到点子上。',
+ x:'别问「那你说怎么改」。这句话会把方案主导权直接交出去，改成问「哪一部分」。'}
+);
+
+/* ---------- 亲戚（补充） ---------- */
+CARDS.push(
+{id:'fm15',s:'family',t:'被拿表哥比较',q:'你看你表哥，年薪多少多少。',
+ a:'用第三方当武器，避免和你直接冲突，同时暗示你不够好。',
+ l1:'我知道你希望我过得好。但被比较的时候我挺难受，能不能多问问我怎么想？',
+ l2:'表哥确实厉害。不过拿别人的结果比我的过程不太公平，聊聊我现在的进展好不好？',
+ l3:'你越夸他，我越不敢回家。',
+ x:'别贬低表哥来抬高自己。一旦开始比谁更厉害，你就接受了这场比较。',
+ n:'亲戚的比较最伤人的地方，不是他强，而是你被当成了可替换的人。'},
+
+{id:'fm16',s:'family',t:'被「为你好」压住',q:'我都是为你好，你怎么不听？',
+ a:'用善意包装控制，让你连反驳都显得不近人情。',
+ l1:'你的心意我珍惜。但这件事我想自己决定，哪怕走点弯路，那也是我的路。',
+ l2:'我知道你出发点是为我好。但「为你好」和「我需要什么」是两件事，我想先说说我的判断。',
+ l3:'你的好我领了，但这件事让我自己来。',
+ x:'别去论证「你这不是为我好」。动机无法证明，争下去只会变成对长辈的指控。'}
+);
+
+/* ---------- 网上（补充） ---------- */
+CARDS.push(
+{id:'on14',s:'online',t:'被说「你还是别说话了」',q:'这都不会？你还是别说话了。',
+ a:'用羞辱替代讨论，让你因为怕丢脸而退出。',
+ l1:'可能我们关注的点不一样。你怎么想的，说来听听？',
+ l2:'不懂就问不丢人，懂了还不说才可惜。你要是会，正好给我讲讲？',
+ l3:'你负责懂，我负责问，挺好。',
+ x:'别回「你才别说话」。对方要的就是对骂，你不接这个格式，他就没戏可唱。'},
+
+{id:'on15',s:'online',t:'被「我比你懂」压过',q:'你说的不对，我都比你懂。',
+ a:'用自称的权威替代论证，把讨论变成资格赛。',
+ l1:'你有你的判断，我有我的依据。说清理由比说谁更懂有用。',
+ l2:'那把依据摆出来。我们比的是事实，不是谁嗓门大。',
+ l3:'懂不懂不靠嘴，靠证据。',
+ x:'别自证「我比你懂」。资历比较没有终点，只有举证有终点。'}
+);
+
+/* ---------- 朋友 ---------- */
+CARDS.push(
+{id:'fr01',s:'friend',t:'迟到被贴标签',q:'你又迟到了，一点时间观念都没有。',
+ a:'把一次迟到，升级成对你整个人的定性。',
+ l1:'等我肯定不好受，抱歉。我认这个错，也确实该改。',
+ l2:'这次是我没算好时间，我的问题。下次提前出门，不再让你等。',
+ l3:'迟到了我的错，下次你定闹钟催我。',
+ x:'别解释路上堵车。理由再真，也改变不了对方已经等过这个事实。'},
+
+{id:'fr02',s:'friend',t:'答应的事被催',q:'你上次答应我的事，又忘了吧？',
+ a:'用「又」把一次遗忘，变成对你可靠性的怀疑。',
+ l1:'你还记得这件事，说明它对你重要。是我没上心，现在处理。',
+ l2:'确实是我忘了，不是故意的。现在就补，你给我个截止时间。',
+ l3:'忘了是我的问题，现在补，你验收。',
+ x:'别辩解「我没忘，只是还没做」。在对方听来，这两种情况一样。'}
+);
+
+/* ---------- 硬核回怼：对方先开火时用 ---------- */
+CARDS.push(
+{id:'sh01',s:'sharp',t:'被不点名贴「情商低」',q:'有些人啊，就是情商低。',
+ a:'不点名地贴标签，让你被骂了还没法反驳。',
+ l1:'这话听着像在说我。如果是，我们直接聊；如果不是，那就算了。',
+ l2:'你要是说我，就把话说完整。不点名地评价，只能说明你不敢担这句话。',
+ l3:'点名吧，别用「有些人」。',
+ x:'别追问「你说谁呢」。对方等的就是你急，你不问，这顶帽子就扣不上。'},
+
+{id:'sh02',s:'sharp',t:'被将军「你行你上」',q:'你行你上啊。',
+ a:'用「换你来」堵住批评，把讨论变成资格赛。',
+ l1:'我不想上，我只是希望这件事能做得更好。',
+ l2:'我在说这件事哪里有问题，不是在竞选你的位置。提意见不需要先证明我能做得更好。',
+ l3:'我不上，但我可以说它不行。',
+ x:'别接「我上就我上」。一旦接了，你就从提问题的人变成了要负责的人。'},
+
+{id:'sh03',s:'sharp',t:'用玩笑包裹攻击',q:'开个玩笑而已，这么当真？',
+ a:'先扎你一刀，再把刀说成玩笑，让你连生气都显得小气。',
+ l1:'你可能没恶意，但这句话确实让我不舒服。',
+ l2:'玩笑的前提是双方都觉得好笑。只有你笑，那叫取笑。',
+ l3:'你笑，我不笑。那就不是玩笑。',
+ x:'别急着证明「我没当真」。你一解释，就等于承认自己小气。'},
+
+{id:'sh04',s:'sharp',t:'被否定说话资格',q:'你算什么？',
+ a:'否定你说话的资格，让你从「讨论事情」退到「证明自己」。',
+ l1:'你可以不认同我，但用这句话，我们就聊不下去了。',
+ l2:'我算什么不重要。重要的是我刚说的那句话，你能不能反驳。',
+ l3:'我不算什么，但我说的话你答不上。',
+ x:'别报履历、别自证身份。一旦开始证明「我算老几」，你就已经输了。'},
+
+{id:'sh05',s:'sharp',t:'用「我说话直」免责',q:'我说话直，你别介意。',
+ a:'提前给自己买好免责，然后把刻薄说成坦率。',
+ l1:'我不介意你直，但介意这句话的内容。',
+ l2:'直不直是风格，伤不伤人是结果。你要直，我也直：这话我不爱听。',
+ l3:'你直，我也直：这话不好听。',
+ x:'别回「我不介意」。这等于签了免责协议，接下来他说的每句难听话你都得受着。'},
+
+{id:'sh06',s:'sharp',t:'用「没人喜欢你」孤立你',q:'难怪没人喜欢你。',
+ a:'用人际孤立当武器，让你怀疑自己。',
+ l1:'这句话挺伤人的。我们可以吵这件事，但别否定我这个人。',
+ l2:'喜欢我的人不需要向你报备，不喜欢我的人我也不打算讨好。',
+ l3:'喜欢你的人也不多，我们扯平了。',
+ x:'别列举「我有很多朋友」。越列举，越像在申请一份「值得被喜欢」的证明。'}
+);
+
+CARDS.push(
+{id:'sh07',s:'sharp',t:'被说「你也就这点本事」',q:'你也就这点本事。',
+ a:'用一句笼统的评价，抹掉你全部的努力。',
+ l1:'你可以说我这件事做得不好，但别说我只有这点本事。',
+ l2:'「这点本事」具体指哪点？说清楚我可以改，说不清那就只是情绪。',
+ l3:'这点本事，刚好够用。',
+ x:'别急着展示更多能力。对方要的不是你的成绩单，是你的失态。'},
+
+{id:'sh08',s:'sharp',t:'被揣测动机「别装了」',q:'别装了你。',
+ a:'替你定义动机，让你说什么都像在演。',
+ l1:'我没装。你可以不同意我的观点，但别猜我在想什么。',
+ l2:'你可以不信，但别替我定动机。我说的就是字面意思。',
+ l3:'你猜错了，而且猜得很自信。',
+ x:'别急着说「我没装」。解释得越多，越像在演。'},
+
+{id:'sh09',s:'sharp',t:'反问式羞辱「心里没点数」',q:'你自己心里没点数吗？',
+ a:'用反问让你自我审判，把举证变成你的义务。',
+ l1:'你这么说我有点懵。能直接告诉我你指的是什么吗？',
+ l2:'我心里有数，但那是我自己的判断。你有具体意见，直接说。',
+ l3:'有数。你有话说清楚吗？',
+ x:'别真的开始检查「我是不是哪里不对」。反问句的陷阱，就是让你自查。'},
+
+{id:'sh10',s:'sharp',t:'被整代人一起贬低',q:'现在的年轻人啊，一点苦都吃不了。',
+ a:'用一整代人当靶子，绕过具体的人和事。',
+ l1:'您可能看到了一些让您失望的事。但具体到我，您可以直说。',
+ l2:'我在跟你聊具体这件事。用「年轻人」来概括，我们就没法谈了。',
+ l3:'说我就说我，别带一代人。',
+ x:'别列举「我们这代人多不容易」。那会掉进「谁更苦」的比赛，而这场比赛没有裁判。'},
+
+{id:'sh11',s:'sharp',t:'消极甩锅「我也没办法」',q:'你要这么想，我也没办法。',
+ a:'用假装的无力感，把沟通失败的责任全推给你。',
+ l1:'我希望你能说清楚，而不是把话停在这儿。',
+ l2:'你不是没办法，你是不想解释。这句话结束不了问题，只会让它下次再来。',
+ l3:'你没办法，那这问题就归你了。',
+ x:'别追着说「你把话说清楚」。对方已经摆出「我不接」的姿态，你越追越像在求。'},
+
+{id:'sh12',s:'sharp',t:'敷衍式否定「你说的都对」',q:'行行行，你说的都对。',
+ a:'用表面认输表达轻蔑，让你赢了一场空局。',
+ l1:'我听着不太舒服。你是真的同意，还是不想聊了？',
+ l2:'这不是认同，是结束。如果你不同意，我们把分歧说清楚。',
+ l3:'对，但你不用这么不情愿。',
+ x:'别接「那当然」。这句话是钩子，你只要得意一下，就变成了自以为是的人。'}
+);
+
+/* ---------- 高对抗场景（欠怼专用） ---------- */
+CARDS.push(
+{id:'cf01',s:'sharp',t:'被贬低「就你这水平」',q:'就你这水平，也敢出来显摆？',
+ a:'用贬低抬高自己，让你从「做事」退到「证明水平」。',
+ l1:'可能我们标准不一样。你愿意说具体哪里不好，我听听。',
+ l2:'水平高低不靠嘴。你觉得不行就具体指出来，我改；光嘲讽不举证，只能说明你除了嘴也没别的。',
+ l3:'行，你水平高，那你来？',
+ x:'别急着证明「我很厉害」。一旦开始晒成绩，你就承认了这场比试。'},
+
+{id:'cf02',s:'sharp',t:'被道德绑架「你让让他」',q:'你条件比他好，让让他怎么了？',
+ a:'用「你占优势」做理由，替你的利益做决定。',
+ l1:'我理解你想照顾他，但别把这份好意摊到我头上。',
+ l2:'条件好不等同于该让。让不让是我的选择，不是你的权利。',
+ l3:'让是我的事，不是你的规矩。',
+ x:'别解释「我条件也不好」。一旦开始比惨，这局就变成谁更该被同情。'},
+
+{id:'cf03',s:'sharp',t:'被 PUA「换个人早不要你」',q:'你也就这样了，换个人早不要你了。',
+ a:'一边贬低你，一边制造「被抛弃」的恐惧，典型的情绪操控。',
+ l1:'你这样说我很受伤。如果你对我有期待，好好说，我听。',
+ l2:'我的价值不归你评估。你这句话除了打击人，没有任何信息量。',
+ l3:'我的事，轮不到你下结论。',
+ x:'别急着证明「我值得被要」。一旦自证，你就承认了他有权给你打分。',
+ n:'这句话是操控的典型句式：先否定你的价值，再暗示你离开他就没人要。识别出来，它就没那么大杀伤力。'},
+
+{id:'cf04',s:'sharp',t:'被双标「他怎么行你不行」',q:'他能这样，你怎么不行？',
+ a:'用别人的表现当标准，让你在不公平的赛道上自证。',
+ l1:'你这么说让我觉得不公平。我们能不能用同一个标准？',
+ l2:'他行不行跟他有关，我行不行跟我有关。你要真觉得这标准对，那对他也用一遍。',
+ l3:'别拿别人当尺子量我。',
+ x:'别解释「我为什么不行」。这个问题预设了「你应该行」，你越解释越像在认领这个标准。'},
+
+{id:'cf05',s:'sharp',t:'被无端指控',q:'这事儿肯定是你干的吧？',
+ a:'用「肯定」制造既成事实，逼你在没有证据的指控里自证清白。',
+ l1:'不是我做的，但你这么说让我很难受。我们一起看看到底怎么回事。',
+ l2:'证据呢？没有证据的指控我不接。你先把事情经过说清楚。',
+ l3:'没证据别往我身上扣。',
+ x:'别急着说「不是我」。指控需要证据，不需要你的清白证明。'},
+
+{id:'cf06',s:'sharp',t:'被打探隐私',q:'你工资多少？有对象没？怎么还不结婚？',
+ a:'用「关心」包装越界，把你的私事变成公共话题。',
+ l1:'我知道你是关心我，但这些话题让我不太舒服，咱们换个聊的好吗？',
+ l2:'这些跟我们的关系无关，我暂时不想聊这个。',
+ l3:'我的事，说到这儿就行。',
+ x:'别挨个回答再抱怨。回答第一个问题，就等于同意了这场审问。'}
+);
+
+/* ---------- 搜索别名：让用户想到的词都能搜到 ---------- */
+const ALIAS = {
+  w01:'贬低 否定 当众羞辱 看不起 鄙视 嘲讽',
+  w02:'甩锅 背锅 推责 责任 背黑锅',
+  w03:'抢功 抢功劳 邀功 抢成果 冒领 摘桃',
+  w04:'阴阳 运气 暗讽 酸 命好',
+  w05:'画饼 谈钱 工资 升职 老板 空话',
+  w06:'为你好 控制 干涉 道德 好意',
+  w07:'加班 下班 准点 卷 早走 内卷',
+  w08:'态度 情绪 扣帽子 挑刺',
+  w09:'否定 不行 方案 没理由 挑刺 打压',
+  w10:'打断 抢话 插话 不让说',
+  w11:'双标 归因 复盘 背责 甩责任',
+  w12:'工资 收入 多少钱 隐私 打听 越界',
+  w13:'威胁 替代 裁员 走人 不干 换人',
+  w14:'加班 急活 临时 今晚 赶工 塞活',
+  w15:'反问 羞辱 合适吗 质疑 审判',
+  w16:'幼稚 否定 想法 方案 打击 泼冷水',
+
+  f01:'催婚 结婚 对象 单身 相亲 找对象',
+  f02:'催生 生孩子 要娃 生育 生娃',
+  f03:'攀比 比较 别人家 比 孩子',
+  f04:'工资 收入 挣多少 钱 打听 隐私',
+  f05:'育儿 带娃 惯孩子 教育 管孩子',
+  f06:'胖 身材 减肥 体重 外貌',
+  f07:'读书 学历 有用 学习 上学',
+  f08:'公务员 稳定 考编 职业 工作 体制',
+  f09:'二胎 生孩子 孤单 再要一个',
+  f10:'借钱 亲戚 帮忙 钱 周转',
+  f11:'懂事 说教 不懂事 听话',
+  f12:'兄弟姐妹 比较 哥哥 弟弟 姐姐 妹妹',
+  f13:'恩情 旧账 抱过你 还人情 小时候',
+  f14:'经验 年资 老一辈 吃的盐 教训',
+
+  l01:'翻旧账 旧账 记仇 以前 上次',
+  l02:'冷暴力 沉默 不理人 冷战 摔门 冷处理',
+  l03:'情绪勒索 勒索 道德绑架 在乎 爱不爱',
+  l04:'比较 别人家 前任 男朋友 女朋友 比',
+  l05:'想多了 敏感 煤气灯 否定感受 太敏感',
+  l06:'随便你 消极 敷衍 摆烂 躺平',
+  l07:'偷换话题 转移 跑题 打断 扯开',
+  l08:'恩情 付出 绑架 我为你 牺牲',
+  l09:'当众 贬低 饭桌 外人面前 下不来台',
+  l10:'哭 情绪 否定感受 有什么好哭 难过',
+  l11:'查岗 怀疑 信任 翻手机 跟谁 猜疑',
+  l12:'分手 威胁 走了 道德绑架 分开',
+  l13:'否认 记错 说过 承诺 反悔 健忘 赖账',
+  l14:'计较 边界 亲密 我们之间 生分',
+
+  s01:'插队 排队 加塞 队尾 不排队',
+  s02:'占座 座位 行李 高铁 地铁 霸座',
+  s03:'遛狗 狗 牵绳 宠物 狗绳',
+  s04:'外放 声音 耳机 视频 吵 外放音',
+  s05:'抽烟 禁烟 烟 二手烟',
+  s06:'撞人 道歉 撞到 撞了',
+  s07:'停车 挡道 挪车 车位 堵路',
+  s08:'快递 丢件 损坏 外卖 驿站 签收 物流',
+  s09:'噪音 邻居 吵 楼上 装修 安静',
+  s10:'让座 道德绑架 老人 座位 弱势',
+  s11:'拍照 拍视频 镜头 隐私 肖像 侵权',
+  s12:'电梯 推挤 挤 先出后进 顺序',
+  s13:'代排 加塞 排队 插队 替人排',
+
+  o01:'就这 杠精 嘲讽 看不起 阴阳',
+  o02:'道德绑架 捐钱 有钱 捐款 慈善',
+  o03:'地域 地图炮 地域黑 哪里人 老乡',
+  o04:'人身攻击 骂人 攻击 素质 黑子 侮辱 大猪蹄子 猪脑子 蠢货 废物 神经病 智障 脑残',
+  o05:'偷换概念 假两难 二元 扣帽子 站队',
+  o06:'断言 事实 依据 证据 造谣 张口就来',
+  o07:'你急了 破防 情绪 标签 急了',
+  o08:'阴阳 呵呵 懂的都懂 暗示 内涵',
+  o09:'群嘲 刷屏 围攻 带节奏 网暴',
+  o10:'造谣 听说 质疑 谣言 诽谤 抹黑',
+  o11:'家人 问候家人 骂父母 越界 底线',
+  o12:'双标 凭什么 自相矛盾',
+  o13:'拉踩 比较 差远了 不如 比不过',
+
+  iv01:'从来 从来都不 不在乎 否定感受 绝对化 感受',
+  iv02:'每次都说改 改过吗 承诺 兑现 失信 空话',
+  wk17:'数据错了 又错了 没检查 能力质疑 出错 疏漏',
+  wk18:'没新意 重做 方案 否定 模糊指令 没达到预期',
+  fm15:'表哥 年薪 比较 别人家 攀比 亲戚',
+  fm16:'为你好 都是为你好 不听 道德绑架 控制',
+  on14:'别说话了 这都不会 羞辱 人身贬低 杠精',
+  on15:'都比你们懂 我都比你懂 我不懂 自负 无论据 比我懂',
+  fr01:'迟到 时间观念 贴标签 又迟到 等我',
+  fr02:'答应我的事 忘了 失信 催办 又忘了 没做到',
+
+  sh01:'情商低 有些人啊 贴标签 阴阳 不点名',
+  sh02:'你行你上 你上啊 将军 换你来',
+  sh03:'开个玩笑 这么当真 玩笑 取笑 开玩笑',
+  sh04:'你算什么 你谁啊 资格 算老几',
+  sh05:'说话直 别介意 我这人直 心直口快',
+  sh06:'没人喜欢你 孤立 人缘 难怪',
+  sh07:'这点本事 也就这样 贬低 就这点',
+  sh08:'别装了 装什么 揣测 动机',
+  sh09:'心里没点数 没点数 反问 自查',
+  sh10:'现在的年轻人 一代不如一代 年轻人 吃不了苦',
+  sh11:'你要这么想我也没办法 我也没办法 摆烂',
+  sh12:'行行行 你说的都对 敷衍 认输',
+
+  cf01:'就你这水平 显摆 嘲讽 挑衅 贬低 敢出来',
+  cf02:'让让他 条件比你好 让一下 道德绑架 顺水人情',
+  cf03:'换个人早不要你了 也就这样了 PUA 没人要 情感操控',
+  cf04:'他能这样 你怎么不行 双标 拿别人比',
+  cf05:'肯定是你干的 甩锅 诬陷 指控 证据',
+  cf06:'工资多少 有对象没 还不结婚 打探隐私 越界'
+};
+
+// ==CARDS_END==
+</script>
+
+<script>
+/* ============ 状态 ============ */
+const LS_FAV = 'cb_fav_v1';
+const state = { scene:'all', q:'', fav:new Set(JSON.parse(localStorage.getItem(LS_FAV) || '[]')) };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ============ 工具 ============ */
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(t._tid);
+  t._tid = setTimeout(() => t.classList.remove('on'), 1500);
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('已复制');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('已复制'); }catch(_){ toast('复制失败，请手动选中'); }
+    document.body.removeChild(ta);
+  }
+}
+
+/* ============ 过滤 ============ */
+function hayOf(c){
+  return [c.t, c.q, c.a, c.l1, c.l2, c.l3, c.x, c.n || '', ALIAS[c.id] || ''].join(' ').toLowerCase();
+}
+
+function filtered(){
+  let arr = CARDS;
+  if(state.scene === 'fav') arr = arr.filter(c => state.fav.has(c.id));
+  else if(state.scene !== 'all') arr = arr.filter(c => c.s === state.scene);
+
+  const kw = state.q.trim().toLowerCase();
+  if(!kw) return arr;
+
+  const words = kw.split(/\s+/).filter(Boolean);
+  const exact = arr.filter(c => {
+    const h = hayOf(c);
+    return words.every(w => h.includes(w));
+  });
+  if(exact.length) return exact;
+
+  // 模糊兜底：按二字组重合度打分，返回最接近的几条
+  const bi = bigrams(kw);
+  if(!bi.size) return [];
+  return arr.map(c => {
+    const hb = bigrams(hayOf(c));
+    let hit = 0;
+    bi.forEach(g => { if(hb.has(g)) hit++; });
+    return { c, hit };
+  }).filter(x => x.hit > 0).sort((a, b) => b.hit - a.hit).slice(0, 6).map(x => x.c);
+}
+
+/* ============ 渲染 tabs ============ */
+function renderTabs(){
+  const list = [{id:'all', name:'全部'}, ...SCENES, {id:'fav', name:'★ 收藏'}];
+  $('#tabs').innerHTML = list.map(s =>
+    `<button class="tab ${state.scene === s.id ? 'on' : ''}" data-scene="${s.id}">${s.name}</button>`
+  ).join('');
+}
+
+/* ============ 渲染卡片 ============ */
+function renderList(){
+  const arr = filtered();
+  const box = $('#list');
+
+  if(!arr.length){
+    box.innerHTML = `<div class="empty">${
+      state.scene === 'fav' ? '还没有收藏。点卡片右上角的 ☆ 存起来。' : '没找到相关条目，试试别的关键词，或用「AI 帮我回」。'
+    }</div>`;
+    return;
+  }
+
+  box.innerHTML = arr.map(c => `
+    <article class="card" data-id="${c.id}">
+      <div class="card-hd">
+        <div class="txt">
+          <h3>${esc(c.t)}</h3>
+          <p class="trigger">对方说：「${esc(c.q)}」</p>
+        </div>
+        <button class="star ${state.fav.has(c.id) ? 'on' : ''}" data-fav="${c.id}"
+          title="收藏">${state.fav.has(c.id) ? '★' : '☆'}</button>
+        <span class="chev">▶</span>
+      </div>
+      <div class="card-bd">
+        <div class="block">
+          <span class="lbl">对方在干什么</span>
+          <p>${esc(c.a)}</p>
+        </div>
+        <div class="lv lv-1">
+          <span class="lv-tag">L1 提醒</span>
+          <p>${esc(c.l1)}</p>
+          <button class="cp" data-cp="${esc(c.l1)}">复制</button>
+        </div>
+        <div class="lv lv-2">
+          <span class="lv-tag">L2 划线</span>
+          <p>${esc(c.l2)}</p>
+          <button class="cp" data-cp="${esc(c.l2)}">复制</button>
+        </div>
+        <div class="lv lv-3">
+          <span class="lv-tag">L3 收场</span>
+          <p>${esc(c.l3)}</p>
+          <button class="cp" data-cp="${esc(c.l3)}">复制</button>
+        </div>
+        ${STYLES[c.id] && STYLES[c.id].s ? `<div class="lv lv-s">
+          <span class="lv-tag">犀利回怼</span>
+          <p>${esc(STYLES[c.id].s)}</p>
+          <button class="cp" data-cp="${esc(STYLES[c.id].s)}">复制</button>
+        </div>` : ''}
+        <div class="block avoid">
+          <span class="lbl">不要说什么</span>
+          <p>${esc(c.x)}</p>
+        </div>
+        ${c.n ? `<div class="block extra" style="margin-top:10px">
+          <span class="lbl">事后 / 心法</span>
+          <p>${esc(c.n)}</p>
+        </div>` : ''}
+      </div>
+    </article>
+  `).join('');
+}
+
+/* ============ 事件：列表 ============ */
+$('#list').addEventListener('click', e => {
+  const star = e.target.closest('[data-fav]');
+  if(star){
+    const id = star.dataset.fav;
+    if(state.fav.has(id)) state.fav.delete(id); else state.fav.add(id);
+    localStorage.setItem(LS_FAV, JSON.stringify([...state.fav]));
+    if(state.scene === 'fav') renderList();
+    else {
+      star.classList.toggle('on');
+      star.textContent = state.fav.has(id) ? '★' : '☆';
+    }
+    return;
+  }
+
+  const cp = e.target.closest('[data-cp]');
+  if(cp){ copyText(cp.dataset.cp); return; }
+
+  const hd = e.target.closest('.card-hd');
+  if(hd){ hd.parentElement.classList.toggle('open'); }
+});
+
+$('#tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-scene]');
+  if(!b) return;
+  state.scene = b.dataset.scene;
+  renderTabs(); renderList();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+$('#search').addEventListener('input', e => {
+  state.q = e.target.value;
+  renderList();
+});
+
+/* ============ 拆解：谬误 + 技法 ============ */
+function renderDecks(){
+  $('#fallacyGrid').innerHTML = FALLACIES.map(f => `
+    <div class="tech">
+      <div class="no">${f.n}</div>
+      <h4>${f.name}</h4>
+      <p class="pr">${f.def}</p>
+      <p class="eg">${f.eg}</p>
+    </div>
+  `).join('');
+
+  $('#techGrid').innerHTML = TECHS.map(t => `
+    <div class="tech">
+      <div class="no">${t.n}</div>
+      <h4>${t.name}</h4>
+      <p class="pr">${t.pr}</p>
+      <p class="eg">${t.eg}</p>
+    </div>
+  `).join('');
+}
+
+/* ============ AI ============ */
+// 额外触发短语库：用户说的原话 → 卡片 id（让精确命中更准）
+const TRIGGERS = [
+  ['你急了 你急什么 急了急了', 'o07'],
+  ['这么简单都不会 这点事都做不好 你行不行', 'w01'],
+  ['不是你负责的吗 这块你管 你背锅 甩锅', 'w02'],
+  ['这个项目是我做的 我推动的 抢功 抢功劳 是我的', 'w03'],
+  ['你靠运气 命好 运气好 有什么好牛的', 'w04'],
+  ['不要看重钱 年轻人不要太看重钱 谈钱伤感情', 'w05'],
+  ['我这是为你好 都是为你好 为了你好', 'w06'],
+  ['大家都没走 你怎么先走 准点下班 走得早', 'w07'],
+  ['你态度有问题 你什么态度 态度不行', 'w08'],
+  ['我觉得不行 方案不行 不行就是不行', 'w09'],
+  ['你先听我说完 让我说完 别打断 不让说', 'w10'],
+  ['成了是我 败了是你 都怪你 都是你的错', 'w11'],
+  ['一个月多少钱 工资多少 挣多少钱 收入多少', 'w12'],
+  ['你不干有的是人干 不干拉倒 换人', 'w13'],
+  ['今晚给我 今天晚上要 加急 急活 临时', 'w14'],
+  ['你自己觉得合适吗 合适吗 你觉得对吗', 'w15'],
+  ['这个想法很幼稚 太幼稚 想太简单 幼稚', 'w16'],
+  ['多大了还不结婚 该结婚了 催婚 找对象', 'f01'],
+  ['什么时候要孩子 该生了 催生 二胎', 'f02'],
+  ['你看人家XXX 人家都 看看别人 比一比', 'f03'],
+  ['你怎么这么胖 是不是胖了 胖了 减肥', 'f06'],
+  ['读那么多书有什么用 读书没用 学历没用', 'f07'],
+  ['考公务员 体制内 稳定 考编', 'f08'],
+  ['借钱 借点钱 帮帮我 借我钱', 'f10'],
+  ['你怎么这么不懂事 不懂事 太不懂事', 'f11'],
+  ['我吃的盐比你吃的米多 老经验 老一辈', 'f14'],
+  ['翻旧账 上次你 上次不是 以前的事', 'l01'],
+  ['不说话 冷暴力 不理我 冷战 摔门', 'l02'],
+  ['你要是真的在乎我 爱不爱我 在乎我吗', 'l03'],
+  ['别人男朋友 别人女朋友 看看别人', 'l04'],
+  ['你想多了 你太敏感 想多了 敏感', 'l05'],
+  ['随便你 你爱怎样怎样 你看着办', 'l06'],
+  ['你别扯这个 先别说这个 扯别的 换话题', 'l07'],
+  ['我为你付出这么多 我为你 我付出了', 'l08'],
+  ['TA就这样 什么都做不好', 'l09'],
+  ['这有什么好哭的 有啥好哭 哭什么', 'l10'],
+  ['你跟谁在一起 刚才去哪 查岗 翻手机', 'l11'],
+  ['你走了我怎么办 你要走我怎么办 威胁', 'l12'],
+  ['我什么时候说过 我没说 你记错了', 'l13'],
+  ['我们之间还需要计较吗 计较什么 生分', 'l14'],
+  ['插队 排队 队尾', 's01'],
+  ['这位置我占了 行李占座 占位子', 's02'],
+  ['我家狗不咬人 狗不咬人 牵绳 遛狗', 's03'],
+  ['声音小点 小点声 外放 太吵', 's04'],
+  ['这里不能抽烟 禁烟 别抽烟', 's05'],
+  ['撞了 撞到我 撞人 不道歉', 's06'],
+  ['你挡路了 挪一下车 停车挡路', 's07'],
+  ['快递丢了 快递没收到 快递损坏', 's08'],
+  ['晚上太吵 邻居噪音 噪音大', 's09'],
+  ['年轻人让个座 让座 让一下', 's10'],
+  ['别拍 拍照', 's11'],
+  ['电梯硬挤 先出后进', 's12'],
+  ['帮我朋友排 代排 加塞', 's13'],
+  ['就这 就这水平', 'o01'],
+  ['你这么有钱怎么不捐 捐钱 捐款', 'o02'],
+  ['你们那儿的人 哪里人 地域 地图炮', 'o03'],
+  ['人身攻击 骂我 骂人 攻击人', 'o04'],
+  ['大猪蹄子 猪脑子 蠢货 废物 垃圾人 人渣 神经病 有病吧 脑子有病 智障 脑残 傻叉 傻逼 二逼 滚蛋 滚出去 闭嘴', 'o04'],
+  ['支持A就是反对B 你反对就是支持 非黑即白', 'o05'],
+  ['你有什么证据 证据呢 有依据吗', 'o06'],
+  ['你急了 急了 破防了', 'o07'],
+  ['呵呵 懂的都懂 阴阳 阴阳怪气', 'o08'],
+  ['一群人跟着骂 都在说你 围攻 群嘲', 'o09'],
+  ['听说你那个奖是买的 听说 造谣', 'o10'],
+  ['家人 骂父母 越界', 'o11'],
+  ['凭什么你能说 不能说 双标', 'o12'],
+  ['差远了 不如XX 拉踩 比不过', 'o13'],
+  ['从来都不在乎 从来都不 你从来', 'iv01'],
+  ['每次都说改 你改过吗 改过吗', 'iv02'],
+  ['数据怎么又错了 是不是没检查 数据错了', 'wk17'],
+  ['没什么新意 没新意 重做吧', 'wk18'],
+  ['你看你表哥 表哥年薪 表哥', 'fm15'],
+  ['我都是为你好 都是为你好 你怎么不听', 'fm16'],
+  ['这都不会 你还是别说话了 别说话了', 'on14'],
+  ['你说的不对 我都比你懂 我比你懂', 'on15'],
+  ['你又迟到了 一点时间观念都没有', 'fr01'],
+  ['上次答应我的事 答应我的事 又忘了', 'fr02'],
+  ['有些人就是情商低 情商低', 'sh01'],
+  ['你行你上 你上啊', 'sh02'],
+  ['开个玩笑 这么当真 开玩笑而已', 'sh03'],
+  ['你算什么 你谁啊 算老几', 'sh04'],
+  ['我说话直 说话直 你别介意', 'sh05'],
+  ['难怪没人喜欢你 没人喜欢你', 'sh06'],
+  ['你也就这点本事 这点本事', 'sh07'],
+  ['别装了 装什么装', 'sh08'],
+  ['心里没点数', 'sh09'],
+  ['现在的年轻人 一点苦都吃不了', 'sh10'],
+  ['你要这么想我也没办法 我也没办法', 'sh11'],
+  ['行行行 你说的都对', 'sh12'],
+  ['就你这水平 也敢出来显摆', 'cf01'],
+  ['你条件比他好 让让他', 'cf02'],
+  ['换个人早不要你了 你也就这样了', 'cf03'],
+  ['他能这样 你怎么不行', 'cf04'],
+  ['肯定是你干的', 'cf05'],
+  ['工资多少 有对象没 怎么还不结婚', 'cf06']
+];
+
+/* ---- 四种风格：固定四种，不多不少 ---- */
+const STYLE_META = [
+  {k:'r', name:'理性拆解', desc:'把逻辑摊开，不吵情绪'},
+  {k:'h', name:'幽默反讽', desc:'用玩笑卸力，不失态'},
+  {k:'w', name:'温柔坚定', desc:'先接住人，再守住线'},
+  {k:'o', name:'一句封神', desc:'一句话收场，不纠缠'},
+  {k:'s', name:'犀利回怼', desc:'有锋芒不客气，反将一军'}
+];
+
+/* 犀利回怼：给已收录的高对抗情境补第 5 种说法（不骂脏话、不人身侮辱、不威胁） */
+const SHARP_LINES = {
+  iv01:'那咱俩正好，我也觉得你从来没说清楚过你到底要什么。与其互相扣「从来」，你先说具体点？',
+  iv02:'改没改你心里有数。你要真觉得我没改，那你也没少翻旧账——咱俩谁也别装无辜。',
+  wk17:'错了就是错了，我认。但「又」字加「是不是没检查」这种问法，听着更像甩锅而不是解决问题——真关心数据，我们直接对口径。',
+  wk18:'「没新意」三个字不算反馈。说不出哪里不行、想要什么方向，重做十版也是白做——给个标准，别让我猜。',
+  fm15:'表哥年薪高我替他高兴，但这话你该说给他听，跟我说只能让我烦——我过得好不好，不用拿别人当尺子量。',
+  fm16:'「为你好」不是通行证。你替我决定的人生，最后过的是我不是你——这事我自己来，别拿「为你好」绑架我。',
+  on14:'不会可以学，你这种懂了还只会嘲讽的，才真没什么意思。要不你讲讲？讲不出来就别占着屏幕了。',
+  on15:'懂不懂不是嘴上说的。把依据拿出来咱们摆事实——拿不出来，你这句「我都比你懂」就是放空气。',
+  fr01:'迟到是我的问题，我认。但你每次都用「一点XX都没有」给人定性，也很伤人——咱俩都别上纲上线。',
+  fr02:'忘了是我没上心，我认。但你记了这么久就为了翻出来怼我，看来这事对你真挺重要——我现在就办，你别用这种语气。',
+  cf01:'我显不显摆碍着你什么了？有本事挑出问题，没本事就闭嘴——光会酸别人，不叫水平高。',
+  cf02:'你这么会替别人考虑，怎么不自己让？拿我的东西做顺水人情，这算盘打得真响。',
+  cf03:'换不换人是你说了算的？你这么急着给我定价，是怕我离开以后没人接盘吧？',
+  cf04:'他行你去找他啊，在这儿跟我念叨什么？合着好处他占，话让我听？',
+  cf05:'「肯定」两个字说得挺顺口啊——你这么笃定，拿出证据来。拿不出来，那你这就是诬陷，我可记着。',
+  cf06:'你要是真关心我，就不会拿我的私事当谈资。问这么多，是想帮我还是想找话说？',
+
+  sh01:'我情商低，所以你连人名都不敢点？说我就说我，绕这么大圈子不累吗？',
+  sh02:'我上不上另说。你先回答：我哪句说错了？躲在这个问题后面，挺没劲的。',
+  sh03:'玩笑是两个人一起笑的。你一个人笑，还怪我不配合，这不叫幽默，叫占便宜。',
+  sh04:'我不算什么，所以你连反驳都懒得给，就只会问我是谁？那你这讨论也太省事了。',
+  sh05:'你直，我也直：这话说得没水平。接受不了别人回直话，就别拿「直」当挡箭牌。',
+  sh06:'你认识几个人就敢下这结论？至少我不用靠贬低别人，来显得自己有人缘。',
+  sh07:'我这本事至少敢拿出来用。你呢？除了评价别人，还会什么？',
+  sh08:'我装没装你不清楚，但你这副「我一眼看穿你」的样子，倒是挺像在演。',
+  sh09:'有数。就是数不清你为什么不敢把那句话说明白。',
+  sh10:'您那代也有不争气的，只是没人当着一代人的面说。这话换算到您身上，也一样。',
+  sh11:'没办法是吧？行，那以后这事按我的来，反正你也没办法。',
+  sh12:'对就别说第二遍。你这语气，是想让我认输，还是想让我闭嘴？',
+  o04:'骂得这么顺，说明道理你一句也找不出来。想让我难受可以，想让我认输，拿点别的出来。'
+};
+
+/* ---- 逻辑谬误库 ---- */
+const FALLACIES = [
+  {n:'01',name:'偷换概念',def:'把你说的事换成另一件事，再去攻击那件事。',eg:'你说“这个方案成本太高”，他回“你就是不想做”。'},
+  {n:'02',name:'稻草人',def:'先歪曲你的观点，再打倒那个被歪曲的版本。',eg:'你说“先看看数据”，他回“你就是想拖着不做”。'},
+  {n:'03',name:'诉诸人身',def:'不谈事，只攻击你这个人。',eg:'“你这种人说的话，有什么参考价值。”'},
+  {n:'04',name:'假两难',def:'只给你两个选项，抹掉中间所有可能。',eg:'“要么支持，要么就是反对。”'},
+  {n:'05',name:'诉诸情绪',def:'用愤怒、愧疚、恐惧替代论证。',eg:'“我为你付出这么多，你居然不同意。”'},
+  {n:'06',name:'以偏概全',def:'拿一个例子推出全部结论。',eg:'“你们那儿的人是不是都这样？”'},
+  {n:'07',name:'滑坡',def:'把一步推成一百步之后的结果，再拿结果吓你。',eg:'“今天让他一步，明天他就敢骑到你头上。”'},
+  {n:'08',name:'举证倒置',def:'提主张的人不举证，反过来要你自证清白。',eg:'“听说你这奖是买的，你解释一下？”'}
+];
+
+/* ---- 每张卡片的四种风格回应 ---- */
+const STYLES = {
+w01:{f:'诉诸人身',
+ r:'“简单”要看标准。你给一个具体标准，我就知道该怎么改。',
+ h:'是挺简单的，所以我特意留了点空间给你发挥。',
+ w:'我在学，也知道自己不够快。但当着大家这么说，我有点下不来台。',
+ o:'简单的事，也值得好好说。'},
+w02:{f:'偷换概念',
+ r:'分工要按记录说话。我们可以先看当时是谁认领的。',
+ h:'我负责的部分我认，你负责的那部分，你也不用客气。',
+ w:'我不想互相推。我们把当时的分工对一遍，谁的部分谁接。',
+ o:'先看记录，再谈责任。'},
+w03:{f:'偷换概念',
+ r:'方向是你推的，落地是我做的。两件事都成立，可以一起说清楚。',
+ h:'你推方向，我推车轮，车才动起来。',
+ w:'我不否定你的作用，也希望我的那部分被看见。',
+ o:'功劳不用抢，账都在。'},
+w04:{f:'诉诸人身',
+ r:'把结果归给运气，就不用解释过程了。但我更想聊具体的事。',
+ h:'运气确实重要，可惜我这次主要靠熬夜。',
+ w:'你这么讲我有点难受。我做的事，希望你能看见。',
+ o:'命好，也得起得来。'},
+w05:{f:'偷换概念',
+ r:'成长和回报不是二选一。我想知道做到什么程度，对应什么标准。',
+ h:'我不太看重钱，比较看重它什么时候到账。',
+ w:'我理解公司的节奏，也想确认我的付出有没有对应的路径。',
+ o:'不谈钱，谈标准也行。'},
+w06:{f:'诉诸情绪',
+ r:'好意我收到了。但决定的后果，是我在承担。',
+ h:'谢谢，这份好我按自己的方式收。',
+ w:'我知道你是担心我。这件事让我自己试一次，好吗？',
+ o:'好我收下，决定我做。'},
+w07:{f:'诉诸群体',
+ r:'我的任务今天完成了。如果有紧急的事，你直接说，我留下。',
+ h:'我先走，替大家探探路。',
+ w:'我今天的活干完了，也想准点回家。有急事随时叫我。',
+ o:'活干完了，我下班。'},
+w08:{f:'转移话题',
+ r:'我们可以聊具体哪句话让你不舒服。但结论，我想说完。',
+ h:'态度可以调，事实调不了。',
+ w:'可能我说话急了，让你不舒服。我重说一遍，你听听。',
+ o:'谈事，别谈我。'},
+w09:{f:'举证倒置',
+ r:'“不行”我没法改。你给一个判断标准，我马上调整。',
+ h:'那我先按“行”的方向改，不行的地方你画个圈。',
+ w:'我想把它做好。你能帮我指一下，哪里不对吗？',
+ o:'说哪不行，我改哪。'},
+w10:{f:'转移话题',
+ r:'我第三点还没说完。给我三十秒，之后你想说多久都行。',
+ h:'好，我快进一下，三十秒。',
+ w:'我有点着急，因为这件事我准备了很久。让我说完，好吗？',
+ o:'三十秒，说完还你。'},
+w11:{f:'偷换概念',
+ r:'过程可以复盘。策略调整过三次，这部分我们一起看。',
+ h:'那我下次执行策略，你负责执行运气。',
+ w:'执行的问题我认。但我也想让你看到，策略变过几次。',
+ o:'账摊开，谁也别赖。'},
+w12:{f:'转移话题',
+ r:'这个我不方便说，公司也不建议互相透露。',
+ h:'够花，也够请你喝杯奶茶。',
+ w:'我不太想聊收入。聊别的，我都愿意。',
+ o:'够生活，不聊这个。'},
+w13:{f:'诉诸恐惧',
+ r:'如果公司觉得我的产出不匹配，我们谈标准。用“有人干”来谈，谈不出结果。',
+ h:'那麻烦帮我通知一下那位“有的人”，我好交接。',
+ w:'听到这句我有点失落。我想知道，是我哪里没做好。',
+ o:'用标准谈，比用人谈省事。'},
+w14:{f:'转移话题',
+ r:'我手上还有两件事。今晚做这个，那两件会延后，你定优先级。',
+ h:'今晚可以，但今晚只有一个我。',
+ w:'我尽量配合。但我需要你知道，这是挤掉别的事换来的。',
+ o:'可以，但别的要往后排。'},
+w15:{f:'诉诸情绪',
+ r:'我觉得合适，理由是这样的。你有具体意见，可以直接说。',
+ h:'挺合适的，不然我也不会这么说。',
+ w:'你这么问，我有点被否定。你能直接说你的想法吗？',
+ o:'合适，我说说为什么。'},
+w16:{f:'诉诸人身',
+ r:'“幼稚”是评价，不是理由。你指一个具体不可行的点，我改。',
+ h:'幼稚的想法成本低、试错快，其实挺划算。',
+ w:'可能我说得粗。我真正想解决的是这件事，你帮我看看哪不成。',
+ o:'说哪不行，别说我行不行。'},
+
+f01:{f:'诉诸群体',
+ r:'结婚是按自己的节奏来的事，不是按年龄来的。',
+ h:'快了，正在等一个愿意听我说这段话的人。',
+ w:'我知道您关心我。这事我有打算，有消息第一个告诉您。',
+ o:'我的节奏，您放心。'},
+f02:{f:'转移话题',
+ r:'生育计划是我们自己的事，不太适合在饭桌上定。',
+ h:'等我们先把觉睡够。',
+ w:'谢谢您惦记。这事我们心里有数，有好消息会说。',
+ o:'有消息，一定通知。'},
+f03:{f:'诉诸对比',
+ r:'每个人的时间表不一样。我这几年，过得挺值。',
+ h:'那您多跟 XXX 聊聊，我先吃口菜。',
+ w:'我知道您希望我过得好。我也在按自己的步子走。',
+ o:'各人有各人的表。'},
+f04:{f:'转移话题',
+ r:'这个就不说了，说了您还得替我操心。',
+ h:'够花，就是不够炫。',
+ w:'我不太习惯聊这个，您别多想。',
+ o:'饿不着，您放心。'},
+f05:{f:'诉诸权威',
+ r:'每家情况不同。这个方法是我们试出来的。',
+ h:'惯着惯着，就惯出一个快乐小孩。',
+ w:'我知道您是心疼他。我们也在摸索，慢慢来。',
+ o:'我们家的事，我们心里有数。'},
+f06:{f:'诉诸人身',
+ r:'我更关注身体指标。体重，就不当话题了。',
+ h:'是胖了，最近幸福得有点明显。',
+ w:'这话我听着有点不舒服。咱们聊点别的吧。',
+ o:'胖点好，扛风。'},
+f07:{f:'偷换概念',
+ r:'读书不是为了立刻换钱，是为了少被忽悠。',
+ h:'用处不大，就是现在能跟您把这话聊明白。',
+ w:'我读书是因为喜欢。它可能没用，但我愿意。',
+ o:'至少现在，聊得明白。'},
+f08:{f:'诉诸恐惧',
+ r:'我要的不只是稳定。这份工作，我能看到三年后的自己。',
+ h:'稳定挺好，我比较喜欢会动的。',
+ w:'我知道您怕我吃苦。这条路，我想自己走一段。',
+ o:'路我自己走。'},
+f09:{f:'滑坡',
+ r:'生几个是我们夫妻的决定，跟“孤单”要一起算，不能只看一头。',
+ h:'他不孤单，他有我们俩轮流陪。',
+ w:'谢谢您想着他。这事我们想清楚才决定。',
+ o:'我们定，您享福。'},
+f10:{f:'诉诸情绪',
+ r:'能拿出来的就这么多。超出这部分，我确实没有。',
+ h:'一家人不谈利息，但也得谈能力。',
+ w:'我想帮，但我也得先保住自己的日子。',
+ o:'这个数没有，别的忙我帮。'},
+f11:{f:'诉诸人身',
+ r:'“懂事”没有标准。你说具体哪件事，我做。',
+ h:'我这人懂事比较慢，您多担待。',
+ w:'如果哪里让您不舒服，你直说，我改。',
+ o:'我按我的方式做人。'},
+f12:{f:'诉诸对比',
+ r:'我们俩是不同的人。用一把尺子量，会失真。',
+ h:'那我哥负责省心，我负责有趣。',
+ w:'我知道您为我们俩好。我也想被单独看见一次。',
+ o:'别比，我们都好。'},
+f13:{f:'诉诸情绪',
+ r:'恩情是恩情，这件事是这件事，可以分开算。',
+ h:'这份恩我得还，但这件我先按自己的来。',
+ w:'您对我的好我记着。这件事，我想自己做主。',
+ o:'恩我记，事我定。'},
+f14:{f:'诉诸权威',
+ r:'经验有用。但这件事的具体情况，我比您清楚。',
+ h:'那您帮我参谋参谋，风险在哪？',
+ w:'您的经验我信。这件事让我先试，出了事我担。',
+ o:'您当顾问，我当决策。'},
+
+l01:{f:'转移话题',
+ r:'一次只聊一件。不然永远说不清。',
+ h:'上次的账已经结过了，这次重新开单。',
+ w:'上次的事我也难受。我们先把今天这件说完，好吗？',
+ o:'一件一件来。'},
+l02:{f:'诉诸沉默',
+ r:'沉默没法解决问题。你可以不说，但别用不说罚我。',
+ h:'你沉默的时候，我连吵都不知道跟谁吵。',
+ w:'我知道你现在不想说话。我在这儿，等你想说。',
+ o:'你可以不说，别不理。'},
+l03:{f:'诉诸情绪',
+ r:'在乎和同意，是两件事。',
+ h:'在乎你是真的，同意这件事是假的。',
+ w:'我很在乎你。但这件事我确实不同意，这不矛盾。',
+ o:'我在乎你，但不同意。'},
+l04:{f:'诉诸对比',
+ r:'你想要什么，直接跟我说。别用别人的版本。',
+ h:'别人男朋友好，别人女朋友也不差。',
+ w:'被这么比我会难过。你想要的我愿意听。',
+ o:'说你要的，别说他有的。'},
+l05:{f:'诉诸人身',
+ r:'我不需要你同意我的感受。但别替我定义它。',
+ h:'可能我想多了，但我的难过是真的。',
+ w:'我知道你没这个意思。但我确实不好受，你能听我说完吗？',
+ o:'我的感受，不用批准。'},
+l06:{f:'诉诸沉默',
+ r:'“随便”我听着难受。你是都行，还是不想聊？',
+ h:'那我随便了，你可别随便生气。',
+ w:'你是不是累了？要不我们明天再说。',
+ o:'那我定，你别后悔。'},
+l07:{f:'转移话题',
+ r:'两件事都重要，但得一件一件说。',
+ h:'好，我的说完，你的接着排队。',
+ w:'我的问题我认。等我说完，也请听我说完那件。',
+ o:'排好队，一件一件。'},
+l08:{f:'诉诸情绪',
+ r:'付出不该变成让我必须同意的理由。',
+ h:'那我们互相记账，最后一定两清。',
+ w:'你做的我都记得。但这件事，我想按自己的想法。',
+ o:'恩记着，事我定。'},
+l09:{f:'诉诸人身',
+ r:'有意见回家说。别在外人面前下判断。',
+ h:'我在呢，可以当面夸我。',
+ w:'你这么说我挺难受的。回头我们单独聊。',
+ o:'回家说，别在这说。'},
+l10:{f:'诉诸情绪',
+ r:'值不值得，是我说了算。',
+ h:'是没什么好哭的，但我就是想哭。',
+ w:'我确实难受。让我缓一会儿就好。',
+ o:'我难受，是真的。'},
+l11:{f:'举证倒置',
+ r:'我可以告诉你。但我不接受每一次都要证明。',
+ h:'跟一个特别想被信任的人在一起。',
+ w:'我愿意说。但被这样问，我会不舒服。',
+ o:'我说一次，不代表每次。'},
+l12:{f:'诉诸情绪',
+ r:'我留下，得是因为我想留，不是因为我不敢走。',
+ h:'我走之前，先帮你把外卖订好。',
+ w:'你的难过我看见了。但用这个留我，我们都会更难受。',
+ o:'我想留，不是不敢走。'},
+l13:{f:'举证倒置',
+ r:'我记得很清楚，也有记录。我不是要追究，是想说清楚。',
+ h:'没事，以后我录音。',
+ w:'可能我们记的不一样。以后重要的事，留个文字吧。',
+ o:'有记录，不用争。'},
+l14:{f:'偷换概念',
+ r:'越亲近越要说清楚。不然小事会攒成大事。',
+ h:'正因为亲近，才值得计较。',
+ w:'我不是计较。我是真的在意这个。',
+ o:'不是计较，是在意。'},
+
+s01:{f:'转移话题',
+ r:'队尾在后面。大家都在排。',
+ h:'您先请，反正您也不排队。',
+ w:'不好意思，我在排这个队。麻烦您到后面。',
+ o:'队尾在后面。'},
+s02:{f:'转移话题',
+ r:'这个座位是坐人的。麻烦把东西收一下。',
+ h:'您的行李，也买票了吗？',
+ w:'不好意思，我买的这个座。能麻烦您挪一下吗？',
+ o:'座位是坐人的。'},
+s03:{f:'诉诸侥幸',
+ r:'不咬人也得牵绳。这是规定。',
+ h:'您家狗不咬人，但我怕。',
+ w:'我家孩子怕狗。能不能麻烦您牵一下？',
+ o:'牵绳，是规定。'},
+s04:{f:'转移话题',
+ r:'声音有点大。麻烦小一点。',
+ h:'您这视频挺好看，就是我不太想听。',
+ w:'不好意思，能戴个耳机吗？我有点头疼。',
+ o:'麻烦戴个耳机。'},
+s05:{f:'转移话题',
+ r:'这里是禁烟区。麻烦掐一下。',
+ h:'一根也是烟。',
+ w:'不好意思，这边不能抽烟。我闻着不舒服。',
+ o:'禁烟区，掐一下。'},
+s06:{f:'转移话题',
+ r:'你撞到我了。至少说一句。',
+ h:'不好意思，是我站得不对，挡着您撞了。',
+ w:'您撞到我了，有点疼。说一句就行。',
+ o:'撞了人，说句话。'},
+s07:{f:'转移话题',
+ r:'麻烦你现在挪一下。我这边有急事。',
+ h:'您说马上，我等了三个“马上”了。',
+ w:'我真赶时间。能麻烦您挪一下吗？',
+ o:'麻烦现在挪一下。'},
+s08:{f:'转移话题',
+ r:'我没授权放门口。这次我先找平台，你配合一下。',
+ h:'那这单，算我送你的。',
+ w:'东西没收到，我有点着急。能帮我查一下吗？',
+ o:'没授权，找平台说。'},
+s09:{f:'转移话题',
+ r:'晚上十点后麻烦轻一点。我家有人在休息。',
+ h:'您家装修挺有节奏感，就是跟我的睡眠不搭。',
+ w:'我明天要早起。能不能麻烦小声一点？',
+ o:'十点后，麻烦轻点。'},
+s10:{f:'诉诸道德',
+ r:'我需要这个座位。您有困难，可以找乘务员协调。',
+ h:'我也年轻过，但现在确实站不住。',
+ w:'不好意思，我今天不太舒服。要不我帮您叫一下工作人员？',
+ o:'我需要，抱歉。'},
+s11:{f:'转移话题',
+ r:'请你把镜头移开。没经过我同意，不要拍。',
+ h:'拍我可以，记得修图。',
+ w:'我不太想被拍。麻烦你别对着我。',
+ o:'别拍我。'},
+s12:{f:'转移话题',
+ r:'请等下一趟。这里已经满了。',
+ h:'里面还有人没出来，您先让他们下。',
+ w:'麻烦先让里面的人出来。谢谢。',
+ o:'先出后进。'},
+s13:{f:'诉诸道德',
+ r:'一个人排一个位置。麻烦你朋友自己来排。',
+ h:'那我也帮我朋友排十个。',
+ w:'大家都排了很久。这样对后面的人不太公平。',
+ o:'一人一位。'},
+
+o01:{f:'情绪标签',
+ r:'就这。你有更好的，发出来，我学习。',
+ h:'对，就这，已经够你回一句了。',
+ w:'我尽力了。你有想法，可以直接说。',
+ o:'嗯，就这。'},
+o02:{f:'诉诸道德',
+ r:'我捐不捐、捐多少，不需要向陌生人公示。',
+ h:'你要捐，链接我发你。',
+ w:'我做过什么不用汇报。但我尊重你在意这件事。',
+ o:'我捐我的，不报备。'},
+o03:{f:'以偏概全',
+ r:'按地域判断人，这个逻辑放哪儿都站不住。',
+ h:'我们那儿的人确实都这样，特别爱讲道理。',
+ w:'我代表不了所有人。你可以说我，别说一群人。',
+ o:'我代表不了谁。'},
+o04:{f:'诉诸人身',
+ r:'你开始评价我这个人，说明这个话题你已经没话说了。',
+ h:'谢谢点评，我先记在小本子上。',
+ w:'这句话有点伤人。我们可以说事吗？',
+ o:'说事，别说我。'},
+o05:{f:'假两难',
+ r:'我反对 A，不等于我支持 B。这是假两难。',
+ h:'世界上不是只有 A 和 B，还有 C，以及不想选。',
+ w:'我理解你想简单点。但这两件事，我真的分开看。',
+ o:'不是二选一。'},
+o06:{f:'举证倒置',
+ r:'没有依据的断言，我当作观点，不当作事实。',
+ h:'语气很足。链接呢？',
+ w:'我很想信你。能给我个来源吗？',
+ o:'依据呢？'},
+o07:{f:'情绪标签',
+ r:'我没急。讨论问题不需要情绪合格证。',
+ h:'我急，急你还不说观点。',
+ w:'我可能有点激动。但我们回到事情本身，好吗？',
+ o:'我急，你有观点吗？'},
+o08:{f:'诉诸暗示',
+ r:'“懂的都懂”通常意味着，说不出具体的东西。',
+ h:'我属于不懂的那批，麻烦展开。',
+ w:'我没听懂。你能说清楚一点吗？',
+ o:'我不懂，你说说。'},
+o09:{f:'诉诸群体',
+ r:'人多不代表对。我说的是这件事本身。',
+ h:'你们先统一一下口径，我好一起回。',
+ w:'被这么多人一起说，确实难受。但我还是想说清楚。',
+ o:'人多，不代表对。'},
+o10:{f:'举证倒置',
+ r:'“听说”两个字不构成指控。你要说，就拿证据说。',
+ h:'听谁说的？我也去听听。',
+ w:'这话让我挺难受的。如果真有疑问，你直接问我。',
+ o:'拿证据，别拿听说。'},
+o11:{f:'诉诸人身',
+ r:'你越界了。这个话题到此为止。',
+ h:'你连我家里人都认识了，看来挺关注我。',
+ w:'说我什么都可以。别提家人。',
+ o:'到此为止。'},
+o12:{f:'偷换概念',
+ r:'表达观点，和攻击别人，不是一回事。',
+ h:'你能说我，是因为我在讲事；我说你，是因为你在骂人。',
+ w:'我理解你觉得不公平。但这两件事确实不一样。',
+ o:'说事，别说人。'},
+o13:{f:'诉诸对比',
+ r:'拿别人来比较，说明你对我这件事本身没意见。',
+ h:'那你找 XX 聊去，别耽误你。',
+ w:'XX 挺好的。不过我做的是另一件事。',
+ o:'说我的，别说他的。'},
+
+iv01:{f:'以偏概全',
+ r:'「从来」这个词先放一放。你说的是哪件事？讲清楚比互相下定义有用。',
+ h:'这个「从来」要是能上秤，估计比咱俩吵架次数还重。给个具体案例呗。',
+ w:'我在乎你，也在乎你现在的感受。但「从来」让我有点慌，告诉我是哪一刻。',
+ o:'我在乎。但「从来」这两个字，咱能不能换成「这次」？'},
+iv02:{f:'翻旧账',
+ r:'你说得对，我之前有没做到的地方。这次定一个你能看得见的改法，而不是再说一遍「我改」。',
+ h:'这账我认，锅我背，顺便把锅铲也带上——我已经在改了。',
+ w:'你失望有理由，我不辩解。但请看这一次我打算怎么做，而不是过去那些没做到。',
+ o:'空话我不说了，你盯着我这周的做法。'},
+
+wk17:{f:'以偏概全',
+ r:'错误我认，复盘是口径没对齐不是漏检。已重新核过一版，十分钟发你。',
+ h:'这次是我的锅，锅我背，锅铲也带上——核好了马上重发。',
+ w:'是我疏漏，抱歉影响你进度。已修正并加了复核，不会再出同样问题。',
+ o:'错在我，已修正，十分钟给新版。'},
+wk18:{f:'举证倒置',
+ r:'能说说是哪部分没达到预期吗？方向、论据还是呈现？我按标准改，避免再跑偏。',
+ h:'「没新意」杀伤力挺大。给个方向呗，保证这次不跑偏到隔壁赛道。',
+ w:'我接受这个反馈。有个具体期待的话，我会改得更准，也省双方时间。',
+ o:'方向指一下，我今天改到点子上。'},
+
+fm15:{f:'诉诸对比',
+ r:'表哥确实厉害。不过拿别人的结果比我的过程不太公平，聊聊我现在的进展好不好？',
+ h:'表哥那么厉害，要不让他回来过年？我保证配合。',
+ w:'我知道你希望我过得好。但被比较的时候我挺难受，能不能多问问我怎么想？',
+ o:'你越夸他，我越不敢回家。'},
+fm16:{f:'诉诸情绪',
+ r:'我知道你出发点是为我好。但「为你好」和「我需要什么」是两件事，我想先说说我的判断。',
+ h:'您的好我收到了，就是我的系统还没兼容这个版本。',
+ w:'你的心意我珍惜。但这件事我想自己决定，哪怕走点弯路，那也是我的路。',
+ o:'你的好我领了，但这件事让我自己来。'},
+
+on14:{f:'诉诸人身',
+ r:'不懂就问不丢人，懂了还不说才可惜。你要是会，正好给我讲讲？',
+ h:'对，我不会，所以我还在学。你这么会，怎么还在这儿陪我聊天？',
+ w:'可能我们关注的点不一样。你怎么想的，说来听听？',
+ o:'你负责懂，我负责问，挺好。'},
+on15:{f:'诉诸权威',
+ r:'那把依据摆出来，我们比的是事实，不是谁嗓门大。',
+ h:'懂这么多辛苦了，要不你来写这段，我给你鼓掌？',
+ w:'你有你的判断，我有我的依据。说清理由比说谁更懂有用。',
+ o:'懂不懂不靠嘴，靠证据。'},
+
+fr01:{f:'以偏概全',
+ r:'这次是我没算好时间，我的问题。下次提前出门，不再让你等。',
+ h:'我这是给你争取了额外思考时间，不过下次还是不迟到了。',
+ w:'等我肯定不好受，抱歉。我认这个错，也确实该改。',
+ o:'迟到了我的错，下次你定闹钟催我。'},
+fr02:{f:'翻旧账',
+ r:'确实是我忘了，不是故意的。现在就补，你给我个截止时间。',
+ h:'我的记性最近在度假，已经喊回来了，马上办。',
+ w:'你还记得这件事，说明它对你重要。是我没上心，现在处理。',
+ o:'忘了是我的问题，现在补，你验收。'},
+
+sh01:{f:'以偏概全',
+ r:'你要是说我，就把话说完整。不点名地评价，只能说明你不敢担这句话。',
+ h:'嗯，我情商低，所以听不出你这话在说谁。要不你直说？',
+ w:'这话听着像在说我。如果是，我们直接聊；如果不是，那就算了。',
+ o:'点名吧，别用「有些人」。'},
+sh02:{f:'转移话题',
+ r:'我在说这件事哪里有问题，不是在竞选你的位置。提意见不需要先证明我能做得更好。',
+ h:'我上了你干什么？在旁边指导吗？',
+ w:'我不想上，我只是希望这件事能做得更好。',
+ o:'我不上，但我可以说它不行。'},
+sh03:{f:'转移话题',
+ r:'玩笑的前提是双方都觉得好笑。只有你笑，那叫取笑。',
+ h:'哦，那我下次也开个玩笑，你别当真。',
+ w:'你可能没恶意，但这句话确实让我不舒服。',
+ o:'你笑，我不笑。那就不是玩笑。'},
+sh04:{f:'诉诸人身',
+ r:'我算什么不重要。重要的是我刚说的那句话，你能不能反驳。',
+ h:'算个愿意跟你讲道理的人，可惜你没接住。',
+ w:'你可以不认同我，但用这句话，我们就聊不下去了。',
+ o:'我不算什么，但我说的话你答不上。'},
+sh05:{f:'转移话题',
+ r:'直不直是风格，伤不伤人是结果。你要直，我也直：这话我不爱听。',
+ h:'没事，我回话也直，你也别介意。',
+ w:'我不介意你直，但介意这句话的内容。',
+ o:'你直，我也直：这话不好听。'},
+sh06:{f:'诉诸人身',
+ r:'喜欢我的人不需要向你报备，不喜欢我的人我也不打算讨好。',
+ h:'是啊，所以我才有空在这儿陪你聊。',
+ w:'这句话挺伤人的。我们可以吵这件事，但别否定我这个人。',
+ o:'喜欢你的人也不多，我们扯平了。'},
+
+sh07:{f:'诉诸人身',
+ r:'「这点本事」具体指哪点？说清楚我可以改，说不清那就只是情绪。',
+ h:'是啊，就这点本事，也够把你问住了。',
+ w:'你可以说我这件事做得不好，但别说我只有这点本事。',
+ o:'这点本事，刚好够用。'},
+sh08:{f:'诉诸人身',
+ r:'你可以不信，但别替我定动机。我说的就是字面意思。',
+ h:'被你看出来了，我这演技确实还得练。',
+ w:'我没装。你可以不同意我的观点，但别猜我在想什么。',
+ o:'你猜错了，而且猜得很自信。'},
+sh09:{f:'举证倒置',
+ r:'我心里有数，但那是我自己的判断。你有具体意见，直接说。',
+ h:'有数啊，就是数跟你算的不一样。',
+ w:'你这么说我有点懵。能直接告诉我你指的是什么吗？',
+ o:'有数。你有话说清楚吗？'},
+sh10:{f:'以偏概全',
+ r:'我在跟你聊具体这件事。用「年轻人」来概括，我们就没法谈了。',
+ h:'是啊，我们现在主要吃苦瓜，苦日子留给您那一代了。',
+ w:'您可能看到了一些让您失望的事。但具体到我，您可以直说。',
+ o:'说我就说我，别带一代人。'},
+sh11:{f:'诉诸沉默',
+ r:'你不是没办法，你是不想解释。这句话结束不了问题，只会让它下次再来。',
+ h:'行，那我也不想办法了。',
+ w:'我希望你能说清楚，而不是把话停在这儿。',
+ o:'你没办法，那这问题就归你了。'},
+sh12:{f:'转移话题',
+ r:'这不是认同，是结束。如果你不同意，我们把分歧说清楚。',
+ h:'谢谢，我确实都对。',
+ w:'我听着不太舒服。你是真的同意，还是不想聊了？',
+ o:'对，但你不用这么不情愿。'},
+
+cf01:{f:'诉诸人身',
+ r:'水平高低不靠嘴。你觉得不行就具体指出来，我改；光嘲讽不举证，只能说明你除了嘴也没别的。',
+ h:'对，我水平就这样，所以还在认真做。你水平高，怎么还闲得来围观我？',
+ w:'可能我们标准不一样。你愿意说具体哪里不好，我听听。',
+ o:'行，你水平高，那你来？'},
+cf02:{f:'诉诸道德',
+ r:'条件好不等同于该让。让不让是我的选择，不是你的权利。',
+ h:'那按这逻辑，他条件差是不是也该让让我？',
+ w:'我理解你想照顾他，但别把这份好意摊到我头上。',
+ o:'让是我的事，不是你的规矩。'},
+cf03:{f:'诉诸情绪',
+ r:'我的价值不归你评估。你这句话除了打击人，没有任何信息量。',
+ h:'哦，那可真谢谢你「要」了我这么久，辛苦你了。',
+ w:'你这样说我很受伤。如果你对我有期待，好好说，我听。',
+ o:'我的事，轮不到你下结论。'},
+cf04:{f:'诉诸对比',
+ r:'他行不行跟他有关，我行不行跟我有关。你要真觉得这标准对，那对他也用一遍。',
+ h:'那他还能上天呢，你怎么不让他上？',
+ w:'你这么说让我觉得不公平。我们能不能用同一个标准？',
+ o:'别拿别人当尺子量我。'},
+cf05:{f:'举证倒置',
+ r:'证据呢？没有证据的指控我不接。你先把事情经过说清楚。',
+ h:'对，全世界的锅都在我这儿，你要不要顺便把明天的也预定一下？',
+ w:'不是我做的，但你这么说让我很难受。我们一起看看到底怎么回事。',
+ o:'没证据别往我身上扣。'},
+cf06:{f:'转移话题',
+ r:'这些跟我们的关系无关，我暂时不想聊这个。',
+ h:'我要是结了，随份子吗？',
+ w:'我知道你是关心我，但这些话题让我不太舒服，咱们换个聊的好吗？',
+ o:'我的事，说到这儿就行。'}
+};
+
+Object.keys(SHARP_LINES).forEach(id => {
+  if(STYLES[id]) STYLES[id].s = SHARP_LINES[id];
+});
+
+/* ---- 工具 ---- */
+function bigrams(s){
+  const set = new Set();
+  const t = s.replace(/\s/g, '');
+  for(let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+  return set;
+}
+
+function status(msg, isErr){
+  const el = $('#aiStatus');
+  el.textContent = msg || '';
+  el.classList.toggle('err', !!isErr);
+}
+
+/* ============ 金句收藏 / 生成历史 ============ */
+const LS_QUOTE = 'zt_fav_v1', LS_HIS = 'zt_his_v1';
+function readLS(k){ try{ return JSON.parse(localStorage.getItem(k) || '[]'); }catch(e){ return []; } }
+function writeLS(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+function addFav(text, tag){
+  if(!text) return;
+  const arr = readLS(LS_QUOTE);
+  if(arr.some(x => x.text === text)){ toast('这句已经在收藏里了'); return; }
+  arr.unshift({ text, tag: tag || '金句', t: Date.now() });
+  writeLS(LS_QUOTE, arr.slice(0, 100));
+  toast('已收藏');
+  renderFav();
+}
+function addHistory(text, tag){
+  if(!text) return;
+  const arr = readLS(LS_HIS).filter(x => x.text !== text);
+  arr.unshift({ text, tag: tag || '', t: Date.now() });
+  writeLS(LS_HIS, arr.slice(0, 30));
+}
+function fmtTime(ts){
+  const d = new Date(ts), p = n => String(n).padStart(2, '0');
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function renderFav(){
+  const favs = readLS(LS_QUOTE);
+  $('#favList').innerHTML = favs.length
+    ? favs.map(x => `<div class="favitem">
+        <div class="fi"><div class="ft">${esc(x.tag)} · ${fmtTime(x.t)}</div><p>${esc(x.text)}</p></div>
+        <div class="fx">
+          <button data-cpf="${esc(x.text)}">复制</button>
+          <button data-del="${esc(x.text)}">删除</button>
+        </div>
+      </div>`).join('')
+    : `<div class="empty2">还没有收藏。在生成结果里点「收藏」，或者收藏今日金句。</div>`;
+
+  const his = readLS(LS_HIS);
+  $('#historyList').innerHTML = his.length
+    ? his.map(x => `<div class="favitem">
+        <div class="fi"><div class="ft">${fmtTime(x.t)}${x.tag ? ' · ' + esc(x.tag) : ''}</div><p>${esc(x.text)}</p></div>
+        <div class="fx"><button data-cph="${esc(x.text)}">复制</button></div>
+      </div>`).join('')
+    : `<div class="empty2">还没有生成记录。</div>`;
+}
+
+$('#view-fav').addEventListener('click', e => {
+  const cp = e.target.closest('[data-cpf]');
+  if(cp){ copyText(cp.dataset.cpf); return; }
+  const ch = e.target.closest('[data-cph]');
+  if(ch){ copyText(ch.dataset.cph); return; }
+  const del = e.target.closest('[data-del]');
+  if(del){
+    writeLS(LS_QUOTE, readLS(LS_QUOTE).filter(x => x.text !== del.dataset.del));
+    toast('已删除');
+    renderFav();
+  }
+});
+
+/* ============ 视图切换 ============ */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  const el = document.getElementById('view-' + name);
+  if(el) el.classList.add('on');
+  document.querySelectorAll('#topnav button').forEach(b => b.classList.toggle('on', b.dataset.view === name));
+  if(name === 'fav') renderFav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+$('#topnav').addEventListener('click', e => {
+  const b = e.target.closest('[data-view]');
+  if(b) showView(b.dataset.view);
+});
+
+/* ============ 场景 chips ============ */
+let pickScene = '';
+function renderChips(){
+  $('#sceneChips').innerHTML =
+    `<button class="chip ${pickScene === '' ? 'on' : ''}" data-chip="">不限定</button>` +
+    SCENES.map(s => `<button class="chip ${pickScene === s.id ? 'on' : ''}" data-chip="${s.id}">${s.name}</button>`).join('');
+}
+$('#sceneChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-chip]');
+  if(!b) return;
+  pickScene = b.dataset.chip;
+  renderChips();
+});
+
+/* ============ 今日金句（按日期固定） ============ */
+let curQuoteText = '';
+function renderQuote(){
+  const d = new Date();
+  const seed = d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  const c = CARDS[seed % CARDS.length];
+  const st = STYLES[c.id] || {};
+  curQuoteText = st.o || c.l2;
+  $('#dailyQuote').textContent = '「' + curQuoteText + '」';
+}
+$('#quoteSave').addEventListener('click', () => addFav(curQuoteText, '今日金句'));
+
+/* ============ 匹配 ============ */
+const MAX_RESULTS = 6;
+
+function splitInput(q){
+  const clauses = q.split(/[，。！？!?；;、\n]+/);
+  return clauses.flatMap(part => {
+    const text = part.trim();
+    // 很长的流水句再按连接词切开，避免关键线索被整句稀释
+    return text.length > 36 ? text.split(/(?:然后|接着|后来|另外|而且|但是|可是|不过|最后)/) : [text];
+  }).map(s => s.trim()).filter(s => s.length >= 2);
+}
+
+function matchSegment(q, pool){
+  const trigHits = new Set();
+  for(const [phrases, id] of TRIGGERS){
+    if(phrases.split(/\s+/).some(p => p && q.includes(p.toLowerCase()))) trigHits.add(id);
+  }
+
+  const words = q.split(/\s+/).filter(Boolean);
+  const bi = bigrams(q);
+
+  return pool.map(c => {
+    const h = hayOf(c);
+    const trig = trigHits.has(c.id);
+    const wordHit = words.length > 0 && words.every(w => h.includes(w));
+    const aliasHits = (ALIAS[c.id] || '').toLowerCase().split(/\s+/)
+      .filter(a => a.length >= 2 && q.includes(a));
+    let hit = 0;
+    if(bi.size){
+      const hb = bigrams(h);
+      bi.forEach(g => { if(hb.has(g)) hit++; });
+    }
+    const coverage = bi.size ? hit / bi.size : 0;
+    const score = (trig ? 100 : 0) + (wordHit ? 50 : 0) + aliasHits.length * 24 + hit;
+    const certain = trig || wordHit || aliasHits.length >= 2 ||
+      aliasHits.some(a => a.length >= 3) || coverage >= 0.5;
+    const support = trig || wordHit || aliasHits.length > 0 || coverage >= 0.35;
+    return { c, score, certain, support };
+  }).filter(x => x.score > 0);
+}
+
+function findAll(input){
+  const q = input.trim().toLowerCase();
+  let pool = CARDS;
+  if(pickScene) pool = pool.filter(c => c.s === pickScene);
+  if(!q) return pool.slice(0, MAX_RESULTS).map(c => ({ c, score: 0, certain: false }));
+
+  // 长段话逐句识别，再把同一情境在不同句子里的线索合并
+  const grouped = new Map();
+  splitInput(q).forEach(part => {
+    matchSegment(part, pool).forEach(x => {
+      if(!grouped.has(x.c.id)) grouped.set(x.c.id, []);
+      grouped.get(x.c.id).push(x);
+    });
+  });
+
+  const scored = [...grouped.values()].map(list => {
+    const best = Math.max(...list.map(x => x.score));
+    const total = list.reduce((sum, x) => sum + x.score, 0);
+    const support = list.filter(x => x.support).length;
+    return {
+      c: list[0].c,
+      score: best + Math.max(0, support - 1) * 60 + (total - best) * 0.25,
+      certain: list.some(x => x.certain)
+    };
+  }).sort((a, b) => Number(b.certain) - Number(a.certain) || b.score - a.score);
+
+  if(scored.length) return scored.slice(0, MAX_RESULTS);
+  return [...pool].sort(() => Math.random() - 0.5).slice(0, 3).map(c => ({ c, score: 0, certain: false }));
+}
+
+/* ============ 生成结果：四种风格 ============ */
+let matchPool = [], matchIdx = 0, curCard = null, curUncertain = false, curMatchCount = 0;
+
+function renderResult(){
+  const c = matchPool[matchIdx];
+  if(!c) return;
+  curCard = c;
+  const st = STYLES[c.id] || {};
+  const sceneName = (SCENES.find(s => s.id === c.s) || {}).name || '';
+
+  const n = STYLE_META.filter(m => st[m.k]).length;
+  if(curUncertain){
+    status('没太听出这是哪种套路。下面是相近参考，换个说法我可能认得更准。', true);
+  }else if(curMatchCount > 1){
+    status('这段话里认出了 ' + curMatchCount + ' 个冲突点。先看「' + c.t + '」，点下方「换个角度」看其余。');
+  }else{
+    status('认出来了：' + c.t + '。给你 ' + n + ' 种说法，挑一句你敢当场说出口的。');
+  }
+
+  let html = `<div class="rid"><b>${curUncertain ? '参考 · ' : ''}${esc(c.t)}</b></div>
+    <div class="ssub">
+      <span>场景：${sceneName}</span>
+      <span>对方在攻击：<i>${esc(c.a)}</i></span>
+      ${st.f ? `<span>用的招：<i>${esc(st.f)}</i></span>` : ''}
+    </div>`;
+
+  STYLE_META.forEach(m => {
+    const txt = st[m.k];
+    if(!txt) return;
+    html += `<div class="scard">
+      <div class="sh"><span class="sname">${m.name}</span><span class="sdesc">${m.desc}</span></div>
+      <p class="stext">${esc(txt)}</p>
+      <div class="sact">
+        <button class="prim" data-use="${esc(txt)}">用这句</button>
+        <button data-cp3="${esc(txt)}">直接复制</button>
+        <button data-fv="${esc(txt)}">收藏</button>
+      </div>
+    </div>`;
+  });
+
+  html += `<div class="scard" style="background:rgba(201,106,67,.045);border-style:dashed">
+      <div class="sh"><span class="sname" style="color:var(--ink3);letter-spacing:.14em">这句千万别说</span></div>
+      <p style="margin:0;font-size:14px;line-height:1.78;color:#8a5a45">${esc(c.x)}</p>
+    </div>`;
+
+  if(matchPool.length > 1){
+    html += `<button class="re-gen" id="reGen">换个角度（还有 ${matchPool.length - 1} 种情形）</button>`;
+  }
+
+  $('#aiResult').innerHTML = html;
+  $('#aiResult').classList.add('on');
+}
+
+$('#aiResult').addEventListener('click', e => {
+  const use = e.target.closest('[data-use]');
+  if(use){ openCooldown(use.dataset.use); return; }
+  const cp = e.target.closest('[data-cp3]');
+  if(cp){ copyText(cp.dataset.cp3); addHistory(cp.dataset.cp3, curCard ? curCard.t : ''); return; }
+  const fv = e.target.closest('[data-fv]');
+  if(fv){ addFav(fv.dataset.fv, curCard ? curCard.t : '金句'); return; }
+  if(e.target.closest('#reGen')){
+    matchIdx = (matchIdx + 1) % matchPool.length;
+    renderResult();
+  }
+});
+
+function doGenerate(){
+  const input = $('#aiInput').value.trim();
+  if(!input){ status('先说说对方讲了什么，我才好接话。', true); return; }
+  const res = findAll(input);
+  if(!res.length){ status('这个场景下暂时没有合适的，换个说法试试。', true); return; }
+  matchPool = res.map(x => x.c);
+  matchIdx = 0;
+  curUncertain = !res[0].certain;
+  curMatchCount = res.filter(x => x.certain).length;
+  renderResult();
+}
+
+$('#aiRun').addEventListener('click', doGenerate);
+$('#aiInput').addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key === 'Enter'){ e.preventDefault(); doGenerate(); }
+});
+
+/* ============ 情绪冷静舱 ============ */
+const RISK_TIP = {
+  1: '你现在挺平静的。这句可以直接发，不用怕。',
+  2: '有点不爽——这通常是最好的状态：有立场，没失控。可以发。',
+  3: '火大时最容易多加一句「你总是」。只发这一句，别补刀。',
+  4: '这个温度下，对方任何回应你都会更气。建议先放下手机十分钟。',
+  5: '快炸的时候发什么都可能后悔。要不这次先不发？明天再说也不迟。'
+};
+
+let cdText = '', cdTimer = null, cdLeft = 10, cdTemp = 0;
+
+function updateSendState(){
+  $('#cdSend').disabled = !(cdLeft <= 0 && cdTemp > 0);
+}
+
+function openCooldown(text){
+  cdText = text; cdTemp = 0; cdLeft = 10;
+  $('#cdQuote').textContent = '「' + text + '」';
+  $('#cdNum').textContent = '10';
+  $('#cdRisks').textContent = '先选一个温度，我告诉你这次最容易翻车的地方。';
+  document.querySelectorAll('#thermo button').forEach(b => b.classList.remove('on'));
+
+  const fill = $('#cdFill');
+  fill.style.transition = 'none';
+  fill.style.width = '100%';
+  updateSendState();
+  $('#cooldown').classList.add('on');
+
+  clearInterval(cdTimer);
+  requestAnimationFrame(() => { fill.style.transition = 'width 1s linear'; });
+  cdTimer = setInterval(() => {
+    cdLeft--;
+    $('#cdNum').textContent = cdLeft;
+    fill.style.width = Math.max(cdLeft, 0) / 10 * 100 + '%';
+    if(cdLeft <= 0){
+      clearInterval(cdTimer);
+      if(!cdTemp) $('#cdRisks').textContent = '时间到了。先选个温度，我再说该不该发。';
+      updateSendState();
+    }
+  }, 1000);
+}
+
+$('#thermo').addEventListener('click', e => {
+  const b = e.target.closest('[data-temp]');
+  if(!b) return;
+  cdTemp = Number(b.dataset.temp);
+  document.querySelectorAll('#thermo button').forEach(x => x.classList.toggle('on', x === b));
+  $('#cdRisks').textContent = RISK_TIP[cdTemp];
+  updateSendState();
+});
+
+function closeCooldown(){
+  clearInterval(cdTimer);
+  $('#cooldown').classList.remove('on');
+}
+$('#cdCancel').addEventListener('click', closeCooldown);
+$('#cooldown').addEventListener('click', e => { if(e.target.id === 'cooldown') closeCooldown(); });
+
+$('#cdSend').addEventListener('click', () => {
+  if($('#cdSend').disabled) return;
+  copyText(cdText);
+  addHistory(cdText, curCard ? curCard.t : '');
+  closeCooldown();
+  toast('已复制，去发吧');
+});
+
+/* ============ 启动 ============ */
+renderTabs();
+renderList();
+renderChips();
+renderQuote();
+renderFav();
+renderDecks();
+</script>
+</body>
+</html>
